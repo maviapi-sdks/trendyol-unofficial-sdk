@@ -89,7 +89,7 @@ print_r($result);
 
 ```ruby
 # Gemfile
-gem "trendyol_sdk", git: "https://github.com/maviapi-sdks/trendyol-unofficial-sdk"
+gem "trendyol_sdk", git: "https://github.com/maviapi-sdks/trendyol-unofficial-sdk", branch: "main"
 ```
 
 ```ruby
