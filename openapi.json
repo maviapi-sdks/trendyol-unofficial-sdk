@@ -1,0 +1,1985 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Trendyol API",
+    "version": "2026-11-18",
+    "description": "Trendyol product data as JSON: search and browse products by keyword or category, product details with price and seller, customer reviews with ratings, answered questions, and the filters of any listing.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost.\n\nEndpoint reference with live examples: https://maviapi.com/apis/trendyol",
+    "termsOfService": "https://maviapi.com/terms"
+  },
+  "externalDocs": {
+    "description": "API page",
+    "url": "https://maviapi.com/apis/trendyol"
+  },
+  "servers": [
+    {
+      "url": "https://api.maviapi.com/v1/sites/trendyol"
+    }
+  ],
+  "security": [
+    {
+      "maviapiKey": []
+    }
+  ],
+  "paths": {
+    "/get_categories": {
+      "get": {
+        "operationId": "getCategories",
+        "summary": "Get Categories",
+        "description": "Trendyol product categories, for browsing with search_products(category_ids=...).\n\nparent_id: 0 = the main departments; otherwise a category id, whose sub-categories are returned\n    with their current product counts.\nq: optional search text; with parent_id=0 it returns the categories that match this search instead.\n\nReturns {parent_id, categories:[{id, name, product_count}]} (product_count is null for main departments).\n\nEach successful request uses 5 credits.",
+        "x-credits": 5,
+        "parameters": [
+          {
+            "name": "parent_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            },
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "parent_id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 0
+                    },
+                    "categories": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 82
+                          },
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "Giyim"
+                          },
+                          "product_count": {
+                            "type": "null",
+                            "example": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/get_product": {
+      "get": {
+        "operationId": "getProduct",
+        "summary": "Get Product",
+        "description": "Full details of one Trendyol product.\n\nproduct_id: the product (content) id, as returned in `id` by search_products / list_products,\n    or the number after \"-p-\" in a trendyol.com product URL.\nmerchant_id: optional seller id to show that seller's offer; 0 = the default (buy-box) seller.\ninclude_description: also return the seller's rich description as plain text plus its images.\n\nReturns {id, name, url, brand, category, category_path, web_category_path, images, rating,\nrating_count, review_count, favorite_count, in_stock, price, selling_price, original_price,\ndiscount_percent, currency, seller:{id, name, official_name, city, score}, free_shipping,\nvariants:[{item_number, value, in_stock, price, barcode}], slicing_attributes, attributes{name: value},\nother_sellers:[{id, name, score, price, free_shipping}], promotions, product_group_id, product_code,\ndescription, description_images}. description is null when the product has none (or it could not be loaded).\n\nEach successful request uses 5 credits.",
+        "x-credits": 5,
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1175412466
+            },
+            "example": 1175412466
+          },
+          {
+            "name": "merchant_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "include_description",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            },
+            "example": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 1175412466
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "REDMI A7 Pro 4GB+128GB Mavi (Xiaomi Türkiye Garantili)"
+                    },
+                    "url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "https://www.trendyol.com/xiaomi/redmi-a7-pro-4gb-128gb-mavi-xiaomi-turkiye-garantili-p-1175412466"
+                    },
+                    "product_code": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "P25A"
+                    },
+                    "product_group_id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 902855791
+                    },
+                    "brand": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "Xiaomi"
+                    },
+                    "brand_id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 101939
+                    },
+                    "category": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "Android Cep Telefonu"
+                    },
+                    "category_id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 164461
+                    },
+                    "category_path": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "Elektronik/Telefon/Akıllı Cep Telefonu/Android Cep Telefonu"
+                    },
+                    "web_category_path": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 104024
+                          },
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "Elektronik"
+                          }
+                        }
+                      }
+                    },
+                    "images": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "string",
+                        "example": "https://cdn.dsmcdn.com/ty1939/prod/QC_PREP/20260724/12/b052b8d8-b442-3640-b1b2-95106a5627d6/1_org_zoom.jpg"
+                      }
+                    },
+                    "rating": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "example": 4.14
+                    },
+                    "rating_count": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 29
+                    },
+                    "review_count": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 11
+                    },
+                    "favorite_count": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 4616
+                    },
+                    "in_stock": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "example": true
+                    },
+                    "price": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 10999
+                    },
+                    "selling_price": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 10999
+                    },
+                    "original_price": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 10999
+                    },
+                    "discount_percent": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 0
+                    },
+                    "currency": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "TRY"
+                    },
+                    "seller": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 968
+                        },
+                        "name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Trendyol"
+                        },
+                        "official_name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "DSM GRUP DANIŞMANLIK İLETİŞİM VE SATIŞ TİCARET ANONİM ŞİRKETİ"
+                        },
+                        "city": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "İstanbul"
+                        },
+                        "score": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "example": 9.3
+                        }
+                      }
+                    },
+                    "free_shipping": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "example": false
+                    },
+                    "variants": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "item_number": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 1647276367
+                          },
+                          "value": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": ""
+                          },
+                          "in_stock": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "example": true
+                          },
+                          "price": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 10999
+                          },
+                          "barcode": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "6932554497149"
+                          }
+                        }
+                      }
+                    },
+                    "slicing_attributes": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "DsmColor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Mavi"
+                        },
+                        "Internal Memory": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "128 GB"
+                        }
+                      }
+                    },
+                    "attributes": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "Ön Kamera Çözünürlüğü": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "8 MP"
+                        },
+                        "Dahili Hafıza": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "128 GB"
+                        },
+                        "Garanti Tipi": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Xiaomi Türkiye Garantili"
+                        },
+                        "Kamera Çözünürlüğü": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "13 MP"
+                        },
+                        "RAM Kapasitesi": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "4 GB"
+                        },
+                        "Mobil Bağlantı Hızı": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "4G"
+                        },
+                        "Suya/Toza Dayanıklılık": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Yok"
+                        },
+                        "Yüz Tanıma": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Var"
+                        },
+                        "Kulaklık Girişi": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "3.5 mm"
+                        },
+                        "Ana Kamera Flaş": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Var"
+                        },
+                        "Batarya Kapasitesi Aralığı": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "6000-7000 mAh"
+                        },
+                        "Dokunmatik Ekran": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Var"
+                        },
+                        "Ön Kamera Flaş": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Var"
+                        },
+                        "Şarj Hızı": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "10-20 W"
+                        },
+                        "Ekran Boyutu": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "6 - 8 inç"
+                        },
+                        "Ekran Cinsi": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "LCD"
+                        },
+                        "Ekran Boyut Aralığı": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "6.5'' - 7''"
+                        },
+                        "Ekran Yenileme Hızı": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "120 Hz"
+                        },
+                        "Pil Gücü (mAh)": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "6000"
+                        },
+                        "Cep Telefonu Modeli": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Xiaomi Redmi A7 Pro"
+                        },
+                        "Ön Kamera Sayısı": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "1"
+                        },
+                        "Ön Kamera Çözünürlük Aralığı": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "5 - 10 MP"
+                        },
+                        "Görüntü Teknolojisi": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "LCD"
+                        },
+                        "Arka Kamera Sayısı": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "2"
+                        },
+                        "İşletim Sistemi": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Android"
+                        },
+                        "Çift Hat": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Var"
+                        },
+                        "Kablosuz Şarj": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Yok"
+                        },
+                        "Garanti Süresi": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "2 Yıl"
+                        },
+                        "Ana Kamera Çözünürlük Aralığı": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "10 - 15 MP"
+                        },
+                        "Renk": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Mavi"
+                        },
+                        "NFC": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Yok"
+                        },
+                        "Parmak İzi Okuyucu": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Var"
+                        },
+                        "Yapay Zeka": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Var"
+                        },
+                        "Menşei": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "CN"
+                        },
+                        "Tamir Edilebilirlik": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Yetkili Servis ile Tamiri Gerekir."
+                        }
+                      }
+                    },
+                    "other_sellers": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 104870
+                          },
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "BittiBitiyor"
+                          },
+                          "score": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "example": 9.5
+                          },
+                          "price": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 11328
+                          },
+                          "free_shipping": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "example": true
+                          }
+                        }
+                      }
+                    },
+                    "promotions": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {}
+                    },
+                    "description": {
+                      "type": "null",
+                      "example": null
+                    },
+                    "description_images": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "string",
+                        "example": "https://cdn.dsmcdn.com/brandcenter/temp-content-images/145/1d250fe2-3582-4c41-a2ce-c86b5f63fed8.jpg"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/get_product_questions": {
+      "get": {
+        "operationId": "getProductQuestions",
+        "summary": "Get Product Questions",
+        "description": "Answered customer questions about a Trendyol product (questions buyers asked and the seller's answers).\n\nproduct_id: product id from search_products / get_product.\npage: 1-based page number; page_size: questions per page (1-50).\nseller_id: only questions answered by this seller; 0 = all sellers.\n\nReturns {product_id, page, total_pages, total, questions:[{id, question, asked_by, asked_at (ISO UTC),\nanswer, seller, seller_id, answered_in}]}.\n\nEach successful request uses 5 credits.",
+        "x-credits": 5,
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 975557855
+            },
+            "example": 975557855
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10
+            },
+            "example": 10
+          },
+          {
+            "name": "seller_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 975557855
+                    },
+                    "page": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 1
+                    },
+                    "total_pages": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 12
+                    },
+                    "total": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 116
+                    },
+                    "questions": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 467267046
+                          },
+                          "question": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "Merhabalar, ürüne hey şunu ara gibi seslendiğimizde arama yapıyor mu ? Babaanneme alacağım öyle bir özellik olması gerek"
+                          },
+                          "asked_by": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "**** ****"
+                          },
+                          "asked_at": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "2026-11-17T18:48:32.234000+00:00"
+                          },
+                          "answer": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "Merhaba detaylı bilgimiz yoktur"
+                          },
+                          "seller": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "TEKYILDIZ"
+                          },
+                          "seller_id": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 628292
+                          },
+                          "answered_in": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "46 dakika içinde cevaplandı."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/get_product_reviews": {
+      "get": {
+        "operationId": "getProductReviews",
+        "summary": "Get Product Reviews",
+        "description": "Customer reviews of one Trendyol product, with the rating summary.\n\nproduct_id: product id from search_products / get_product.\npage: 1-based page number; page_size: reviews per page (1-50).\nsort: recommended (site default) | newest | oldest.\nrating: only reviews with this star rating (1-5); 0 = all.\nwith_media: only reviews that have photos/videos.\n\nReturns {product_id, page, total_pages, average_rating, rating_count, review_count, rating_counts{star: n},\ntopics:[{name, count}], reviews:[{id, rating, comment, author, created_at (ISO UTC), likes, seller,\nmedia:[url], trusted}]}.\n\nEach successful request uses 5 credits.",
+        "x-credits": 5,
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 975557855
+            },
+            "example": 975557855
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20
+            },
+            "example": 20
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "recommended"
+            },
+            "example": "recommended"
+          },
+          {
+            "name": "rating",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "with_media",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product_id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 975557855
+                    },
+                    "page": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 1
+                    },
+                    "total_pages": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 8
+                    },
+                    "average_rating": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "example": 4.5
+                    },
+                    "rating_count": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 327
+                    },
+                    "review_count": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 141
+                    },
+                    "rating_counts": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "1": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 25
+                        },
+                        "2": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 7
+                        },
+                        "3": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 14
+                        },
+                        "4": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 22
+                        },
+                        "5": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 259
+                        }
+                      }
+                    },
+                    "topics": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "tümü"
+                          },
+                          "count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 141
+                          }
+                        }
+                      }
+                    },
+                    "reviews": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 606339765
+                          },
+                          "rating": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 5
+                          },
+                          "comment": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "Samsung kalitesi gayet güzel oğlumu aldım İnşallah iyi günlerde kullansın"
+                          },
+                          "author": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "M** U** U**"
+                          },
+                          "created_at": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "2026-01-21T14:08:17.758000+00:00"
+                          },
+                          "likes": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 0
+                          },
+                          "seller": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "BittiBitiyor"
+                          },
+                          "media": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "string",
+                              "example": "https://cdn.dsmcdn.com/mnresize/-/820/prod-product-review-media_1768435207133/img/2019922/2020919/2040859/975557855/52186572-1769004496970.jpeg"
+                            }
+                          },
+                          "trusted": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "example": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/get_search_filters": {
+      "get": {
+        "operationId": "getSearchFilters",
+        "summary": "Get Search Filters",
+        "description": "Filters available for a search or category listing, with ids and product counts, to feed search_products.\n\nq: search text (\"\" to browse by category_ids / brand_ids alone).\ncategory_ids / brand_ids: optional comma-separated ids to narrow the context (same as search_products).\nmax_values: maximum values returned per filter group (0 = all).\n\nReturns {total, filters:[{title, type, param, attribute_id, values:[{id, name, count, selected}]}]}.\n`param` names the search_products argument to use: brand_ids, category_ids, gender_ids, color_ids,\nmin_rating, price (use the \"min-max\" id with min_price/max_price), merchant_badge, tag, toggle,\nor attributes (pass \"attribute_id|value id\"). Groups with param \"toggle\", \"tag\", \"merchant_badge\"\nor \"variants\" (sizes) are informational only: search_products has no argument for them.\n\nEach successful request uses 5 credits.",
+        "x-credits": 5,
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "telefon"
+            },
+            "example": "telefon"
+          },
+          {
+            "name": "category_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            },
+            "example": ""
+          },
+          {
+            "name": "brand_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            },
+            "example": ""
+          },
+          {
+            "name": "max_values",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50
+            },
+            "example": 50
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "telefon"
+                    },
+                    "total": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 100000
+                    },
+                    "filters": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "Avantajlı Ürünler"
+                          },
+                          "type": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "Tag"
+                          },
+                          "param": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "tag"
+                          },
+                          "attribute_id": {
+                            "type": "null",
+                            "example": null
+                          },
+                          "values": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "example": "kirmizi_kampanya_urunu"
+                                },
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "example": "Süper Avantajlı Ürün"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ],
+                                  "example": 63466
+                                },
+                                "selected": {
+                                  "type": [
+                                    "boolean",
+                                    "null"
+                                  ],
+                                  "example": false
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/search_products": {
+      "get": {
+        "operationId": "searchProducts",
+        "summary": "Search Products",
+        "description": "Search or browse Trendyol products; 36 cards per page (fewer if sponsored ones are dropped).\n\nq: search text (Turkish works best, e.g. \"telefon\", \"elbise\", \"kulaklık\"). May be empty (\"\")\n    when browsing by category_ids / brand_ids / merchant_id alone.\npage: 1-based page number (check has_next).\ncursor: for gap-free paging, pass the previous response's next_cursor together with page+1 (as the site's\n    infinite scroll does); without it, deep pages may skip or repeat a few organic results.\nsort: relevance | price_asc | price_desc | newest | best_seller | most_favourite | most_rated.\ninclude_sponsored: keep sponsored (ad) product cards, flagged with sponsored=true.\nFilters (ids come from get_search_filters):\nbrand_ids: comma-separated brand ids, e.g. \"794\" (Samsung) or \"794,101470\".\ncategory_ids: comma-separated category ids, e.g. \"103498\" (Cep Telefonu).\nmin_price / max_price: price range in TL (0 = no bound).\nmin_rating: minimum product rating, one of 3, 4, 4.5.\nfree_shipping: only products with free shipping.\nmerchant_id: only products sold by this seller id (e.g. 968 = Trendyol).\ngender_ids: comma-separated, 1 = women, 2 = men, 3 = kids.\ncolor_ids: comma-separated colour ids (e.g. 3 = white/Beyaz).\nattributes: \"attributeId|valueId\", e.g. \"523|24664\" (RAM = 4 GB); repeat values as \"523|24664,24665\".\n\nReturns {query, title, page, sort, total, total_text, has_next, next_cursor, applied_filters, products:[{id, name, brand,\nofficial_seller, category, price, original_price, discount_percent, promotions, currency, rating,\nrating_count, image, images, url, merchant_id, group_id, free_shipping, attributes, sponsored}]}.\ntotal is capped at 100000 by the site. Use a product's id with get_product.\n\nEach successful request uses 5 credits.",
+        "x-credits": 5,
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "telefon"
+            },
+            "example": "telefon"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "relevance"
+            },
+            "example": "relevance"
+          },
+          {
+            "name": "include_sponsored",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            },
+            "example": true
+          },
+          {
+            "name": "brand_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            },
+            "example": ""
+          },
+          {
+            "name": "category_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            },
+            "example": ""
+          },
+          {
+            "name": "min_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "max_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "min_rating",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "free_shipping",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": false
+          },
+          {
+            "name": "merchant_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "gender_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            },
+            "example": ""
+          },
+          {
+            "name": "color_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            },
+            "example": ""
+          },
+          {
+            "name": "attributes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            },
+            "example": ""
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            },
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "telefon"
+                    },
+                    "title": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "telefon"
+                    },
+                    "page": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 1
+                    },
+                    "sort": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "relevance"
+                    },
+                    "total": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "example": 100000
+                    },
+                    "total_text": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "100.000+"
+                    },
+                    "has_next": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "example": true
+                    },
+                    "next_cursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "Product_29,Ads_9,LastAdSlot_7"
+                    },
+                    "applied_filters": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {}
+                    },
+                    "products": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 1175412466
+                          },
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "REDMI A7 Pro 4GB+128GB Mavi (Xiaomi Türkiye Garantili)"
+                          },
+                          "brand": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "Xiaomi"
+                          },
+                          "official_seller": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "example": true
+                          },
+                          "category": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "Android Cep Telefonu"
+                          },
+                          "price": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 10999
+                          },
+                          "original_price": {
+                            "type": "null",
+                            "example": null
+                          },
+                          "discount_percent": {
+                            "type": "null",
+                            "example": null
+                          },
+                          "promotions": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {}
+                          },
+                          "currency": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "TL"
+                          },
+                          "rating": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "example": 4.14
+                          },
+                          "rating_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 29
+                          },
+                          "image": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "https://cdn.dsmcdn.com/mnresize/400/-/ty1939/prod/QC_PREP/20260724/12/b052b8d8-b442-3640-b1b2-95106a5627d6/1_org_zoom.jpg"
+                          },
+                          "images": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "string",
+                              "example": "https://cdn.dsmcdn.com/mnresize/400/-/ty1939/prod/QC_PREP/20260724/12/b052b8d8-b442-3640-b1b2-95106a5627d6/1_org_zoom.jpg"
+                            }
+                          },
+                          "url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "https://www.trendyol.com/xiaomi/redmi-a7-pro-4gb-128gb-mavi-xiaomi-turkiye-garantili-p-1175412466?boutiqueId=689770&merchantId=968"
+                          },
+                          "merchant_id": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 968
+                          },
+                          "group_id": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "example": 902855791
+                          },
+                          "free_shipping": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "example": false
+                          },
+                          "attributes": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "Kamera Çözünürlüğü": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "13 MP"
+                              },
+                              "RAM Kapasitesi": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "4 GB"
+                              }
+                            }
+                          },
+                          "sponsored": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "example": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "maviapiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Your maviapi API key, sent as `Authorization: Bearer <key>`. Create one at https://maviapi.com/dashboard/keys."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "message"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Machine-readable code, e.g. `rate_limited`."
+          },
+          "message": {
+            "type": "string",
+            "description": "What went wrong, in a sentence."
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "A parameter is missing or cannot be used.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "bad_request",
+              "message": "Missing required query parameter: q"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "No API key was sent, or the key is invalid or revoked (`missing_api_key`, `invalid_api_key`).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "missing_api_key",
+              "message": "Provide an API key via the Authorization: Bearer <key> header."
+            }
+          }
+        }
+      },
+      "CreditLimitReached": {
+        "description": "The plan's credits for this period are used up.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "credit_limit_reached",
+              "message": "You've used all 5,000 credits in your Trial plan for this period. Upgrade your plan for a higher allotment."
+            }
+          }
+        }
+      },
+      "AccountSuspended": {
+        "description": "The account that owns the key is suspended.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "account_banned",
+              "message": "Your account is suspended."
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Too many requests for this key. Wait the number of seconds in `Retry-After`.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "rate_limited",
+              "message": "Rate limit exceeded for this API key."
+            }
+          }
+        }
+      },
+      "UpstreamFailed": {
+        "description": "The source site could not be read this time. Retrying later usually works.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "scrape_failed",
+              "message": "The upstream source could not be fetched"
+            }
+          }
+        }
+      }
+    }
+  }
+}
