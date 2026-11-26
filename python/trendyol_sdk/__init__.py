@@ -49,7 +49,7 @@ class TrendyolClient:
         self.base_url = root.rstrip("/") + "/v1/sites/trendyol"
         self.timeout = timeout
 
-    def get_categories(self, *, parent_id: Optional[int] = None, q: Optional[str] = None) -> Dict[str, Any]:
+    def get_categories(self, *, parent_id: Optional[int] = None, q: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Trendyol product categories, for browsing with search_products(category_ids=...).
 
@@ -67,10 +67,13 @@ class TrendyolClient:
         Parameters:
           parent_id (integer)
           q (string)
+          undefined (string)
+          undefined (string)
+          undefined (string)
         """
-        return self._get("/get_categories", {"parent_id": parent_id, "q": q})
+        return self._get("/get_categories", {"parent_id": parent_id, "q": q, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def get_product(self, *, product_id: Optional[int] = None, merchant_id: Optional[int] = None, include_description: Optional[bool] = None) -> Dict[str, Any]:
+    def get_product(self, *, product_id: Optional[int] = None, merchant_id: Optional[int] = None, include_description: Optional[bool] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Full details of one Trendyol product.
 
@@ -101,10 +104,11 @@ class TrendyolClient:
           product_id (integer)
           merchant_id (integer)
           include_description (boolean)
+          undefined (string)
         """
-        return self._get("/get_product", {"product_id": product_id, "merchant_id": merchant_id, "include_description": include_description})
+        return self._get("/get_product", {"product_id": product_id, "merchant_id": merchant_id, "include_description": include_description, undefined: undefined})
 
-    def get_product_questions(self, *, product_id: Optional[int] = None, page: Optional[int] = None, page_size: Optional[int] = None, seller_id: Optional[int] = None) -> Dict[str, Any]:
+    def get_product_questions(self, *, product_id: Optional[int] = None, page: Optional[int] = None, page_size: Optional[int] = None, seller_id: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Answered customer questions about a Trendyol product (questions buyers asked and the
         seller's answers).
@@ -124,10 +128,13 @@ class TrendyolClient:
           page (integer)
           page_size (integer)
           seller_id (integer)
+          undefined (string)
+          undefined (string)
+          undefined (string)
         """
-        return self._get("/get_product_questions", {"product_id": product_id, "page": page, "page_size": page_size, "seller_id": seller_id})
+        return self._get("/get_product_questions", {"product_id": product_id, "page": page, "page_size": page_size, "seller_id": seller_id, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def get_product_reviews(self, *, product_id: Optional[int] = None, page: Optional[int] = None, page_size: Optional[int] = None, sort: Optional[str] = None, rating: Optional[int] = None, with_media: Optional[bool] = None) -> Dict[str, Any]:
+    def get_product_reviews(self, *, product_id: Optional[int] = None, page: Optional[int] = None, page_size: Optional[int] = None, sort: Optional[str] = None, rating: Optional[int] = None, with_media: Optional[bool] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Customer reviews of one Trendyol product, with the rating summary.
 
@@ -152,10 +159,11 @@ class TrendyolClient:
           sort (string)
           rating (integer)
           with_media (boolean)
+          undefined (string)
         """
-        return self._get("/get_product_reviews", {"product_id": product_id, "page": page, "page_size": page_size, "sort": sort, "rating": rating, "with_media": with_media})
+        return self._get("/get_product_reviews", {"product_id": product_id, "page": page, "page_size": page_size, "sort": sort, "rating": rating, "with_media": with_media, undefined: undefined})
 
-    def get_search_filters(self, *, q: Optional[str] = None, category_ids: Optional[str] = None, brand_ids: Optional[str] = None, max_values: Optional[int] = None) -> Dict[str, Any]:
+    def get_search_filters(self, *, q: Optional[str] = None, category_ids: Optional[str] = None, brand_ids: Optional[str] = None, max_values: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Filters available for a search or category listing, with ids and product counts, to
         feed search_products.
@@ -183,10 +191,13 @@ class TrendyolClient:
           category_ids (string)
           brand_ids (string)
           max_values (integer)
+          undefined (string)
+          undefined (string)
+          undefined (string)
         """
-        return self._get("/get_search_filters", {"q": q, "category_ids": category_ids, "brand_ids": brand_ids, "max_values": max_values})
+        return self._get("/get_search_filters", {"q": q, "category_ids": category_ids, "brand_ids": brand_ids, "max_values": max_values, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def search_products(self, *, q: Optional[str] = None, page: Optional[int] = None, sort: Optional[str] = None, include_sponsored: Optional[bool] = None, brand_ids: Optional[str] = None, category_ids: Optional[str] = None, min_price: Optional[float] = None, max_price: Optional[float] = None, min_rating: Optional[float] = None, free_shipping: Optional[bool] = None, merchant_id: Optional[int] = None, gender_ids: Optional[str] = None, color_ids: Optional[str] = None, attributes: Optional[str] = None, cursor: Optional[str] = None) -> Dict[str, Any]:
+    def search_products(self, *, q: Optional[str] = None, page: Optional[int] = None, sort: Optional[str] = None, include_sponsored: Optional[bool] = None, brand_ids: Optional[str] = None, category_ids: Optional[str] = None, min_price: Optional[float] = None, max_price: Optional[float] = None, min_rating: Optional[float] = None, free_shipping: Optional[bool] = None, merchant_id: Optional[int] = None, gender_ids: Optional[str] = None, color_ids: Optional[str] = None, attributes: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Search or browse Trendyol products; 36 cards per page (fewer if sponsored ones are
         dropped).
@@ -239,9 +250,11 @@ class TrendyolClient:
           gender_ids (string)
           color_ids (string)
           attributes (string)
-          cursor (string)
+          undefined (string)
+          undefined (string)
+          undefined (string)
         """
-        return self._get("/search_products", {"q": q, "page": page, "sort": sort, "include_sponsored": include_sponsored, "brand_ids": brand_ids, "category_ids": category_ids, "min_price": min_price, "max_price": max_price, "min_rating": min_rating, "free_shipping": free_shipping, "merchant_id": merchant_id, "gender_ids": gender_ids, "color_ids": color_ids, "attributes": attributes, "cursor": cursor})
+        return self._get("/search_products", {"q": q, "page": page, "sort": sort, "include_sponsored": include_sponsored, "brand_ids": brand_ids, "category_ids": category_ids, "min_price": min_price, "max_price": max_price, "min_rating": min_rating, "free_shipping": free_shipping, "merchant_id": merchant_id, "gender_ids": gender_ids, "color_ids": color_ids, "attributes": attributes, undefined: undefined, undefined: undefined, undefined: undefined})
 
     def _get(self, path: str, params: Dict[str, Any]) -> Dict[str, Any]:
         query = {}

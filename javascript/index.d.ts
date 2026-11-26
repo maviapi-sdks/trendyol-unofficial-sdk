@@ -19,12 +19,16 @@ export declare class ApiError extends Error {
 export interface GetCategoriesParams {
   "parent_id"?: number;
   "q"?: string;
+  undefined?: string;
+  undefined?: string;
+  undefined?: string;
 }
 
 export interface GetProductParams {
   "product_id"?: number;
   "merchant_id"?: number;
   "include_description"?: boolean;
+  undefined?: string;
 }
 
 export interface GetProductQuestionsParams {
@@ -32,6 +36,9 @@ export interface GetProductQuestionsParams {
   "page"?: number;
   "page_size"?: number;
   "seller_id"?: number;
+  undefined?: string;
+  undefined?: string;
+  undefined?: string;
 }
 
 export interface GetProductReviewsParams {
@@ -41,6 +48,7 @@ export interface GetProductReviewsParams {
   "sort"?: string;
   "rating"?: number;
   "with_media"?: boolean;
+  undefined?: string;
 }
 
 export interface GetSearchFiltersParams {
@@ -48,6 +56,9 @@ export interface GetSearchFiltersParams {
   "category_ids"?: string;
   "brand_ids"?: string;
   "max_values"?: number;
+  undefined?: string;
+  undefined?: string;
+  undefined?: string;
 }
 
 export interface SearchProductsParams {
@@ -65,7 +76,9 @@ export interface SearchProductsParams {
   "gender_ids"?: string;
   "color_ids"?: string;
   "attributes"?: string;
-  "cursor"?: string;
+  undefined?: string;
+  undefined?: string;
+  undefined?: string;
 }
 
 export declare class TrendyolClient {
@@ -88,6 +101,9 @@ export declare class TrendyolClient {
    * Parameters:
    *   parent_id (integer)
    *   q (string)
+   *   undefined (string)
+   *   undefined (string)
+   *   undefined (string)
    */
   getCategories(params?: GetCategoriesParams): Promise<Record<string, any>>;
   /**
@@ -120,6 +136,7 @@ export declare class TrendyolClient {
    *   product_id (integer)
    *   merchant_id (integer)
    *   include_description (boolean)
+   *   undefined (string)
    */
   getProduct(params?: GetProductParams): Promise<Record<string, any>>;
   /**
@@ -141,6 +158,9 @@ export declare class TrendyolClient {
    *   page (integer)
    *   page_size (integer)
    *   seller_id (integer)
+   *   undefined (string)
+   *   undefined (string)
+   *   undefined (string)
    */
   getProductQuestions(params?: GetProductQuestionsParams): Promise<Record<string, any>>;
   /**
@@ -167,6 +187,7 @@ export declare class TrendyolClient {
    *   sort (string)
    *   rating (integer)
    *   with_media (boolean)
+   *   undefined (string)
    */
   getProductReviews(params?: GetProductReviewsParams): Promise<Record<string, any>>;
   /**
@@ -196,6 +217,9 @@ export declare class TrendyolClient {
    *   category_ids (string)
    *   brand_ids (string)
    *   max_values (integer)
+   *   undefined (string)
+   *   undefined (string)
+   *   undefined (string)
    */
   getSearchFilters(params?: GetSearchFiltersParams): Promise<Record<string, any>>;
   /**
@@ -250,7 +274,9 @@ export declare class TrendyolClient {
    *   gender_ids (string)
    *   color_ids (string)
    *   attributes (string)
-   *   cursor (string)
+   *   undefined (string)
+   *   undefined (string)
+   *   undefined (string)
    */
   searchProducts(params?: SearchProductsParams): Promise<Record<string, any>>;
 }

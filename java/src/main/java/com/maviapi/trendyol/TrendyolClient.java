@@ -77,6 +77,9 @@ public class TrendyolClient {
      * Parameters:
      *   parent_id (integer)
      *   q (string)
+     *   undefined (string)
+     *   undefined (string)
+     *   undefined (string)
      */
     public String getCategories(Map<String, Object> params) {
         return get("/get_categories", params);
@@ -112,6 +115,7 @@ public class TrendyolClient {
      *   product_id (integer)
      *   merchant_id (integer)
      *   include_description (boolean)
+     *   undefined (string)
      */
     public String getProduct(Map<String, Object> params) {
         return get("/get_product", params);
@@ -136,6 +140,9 @@ public class TrendyolClient {
      *   page (integer)
      *   page_size (integer)
      *   seller_id (integer)
+     *   undefined (string)
+     *   undefined (string)
+     *   undefined (string)
      */
     public String getProductQuestions(Map<String, Object> params) {
         return get("/get_product_questions", params);
@@ -165,6 +172,7 @@ public class TrendyolClient {
      *   sort (string)
      *   rating (integer)
      *   with_media (boolean)
+     *   undefined (string)
      */
     public String getProductReviews(Map<String, Object> params) {
         return get("/get_product_reviews", params);
@@ -197,6 +205,9 @@ public class TrendyolClient {
      *   category_ids (string)
      *   brand_ids (string)
      *   max_values (integer)
+     *   undefined (string)
+     *   undefined (string)
+     *   undefined (string)
      */
     public String getSearchFilters(Map<String, Object> params) {
         return get("/get_search_filters", params);
@@ -254,7 +265,9 @@ public class TrendyolClient {
      *   gender_ids (string)
      *   color_ids (string)
      *   attributes (string)
-     *   cursor (string)
+     *   undefined (string)
+     *   undefined (string)
+     *   undefined (string)
      */
     public String searchProducts(Map<String, Object> params) {
         return get("/search_products", params);

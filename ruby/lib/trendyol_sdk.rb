@@ -49,6 +49,9 @@ module TrendyolSdk
     # Parameters:
     #   parent_id (integer)
     #   q (string)
+    #   undefined (string)
+    #   undefined (string)
+    #   undefined (string)
     def get_categories(**params)
       get("/get_categories", params, %w[])
     end
@@ -82,6 +85,7 @@ module TrendyolSdk
     #   product_id (integer)
     #   merchant_id (integer)
     #   include_description (boolean)
+    #   undefined (string)
     def get_product(**params)
       get("/get_product", params, %w[])
     end
@@ -104,6 +108,9 @@ module TrendyolSdk
     #   page (integer)
     #   page_size (integer)
     #   seller_id (integer)
+    #   undefined (string)
+    #   undefined (string)
+    #   undefined (string)
     def get_product_questions(**params)
       get("/get_product_questions", params, %w[])
     end
@@ -131,6 +138,7 @@ module TrendyolSdk
     #   sort (string)
     #   rating (integer)
     #   with_media (boolean)
+    #   undefined (string)
     def get_product_reviews(**params)
       get("/get_product_reviews", params, %w[])
     end
@@ -161,6 +169,9 @@ module TrendyolSdk
     #   category_ids (string)
     #   brand_ids (string)
     #   max_values (integer)
+    #   undefined (string)
+    #   undefined (string)
+    #   undefined (string)
     def get_search_filters(**params)
       get("/get_search_filters", params, %w[])
     end
@@ -216,7 +227,9 @@ module TrendyolSdk
     #   gender_ids (string)
     #   color_ids (string)
     #   attributes (string)
-    #   cursor (string)
+    #   undefined (string)
+    #   undefined (string)
+    #   undefined (string)
     def search_products(**params)
       get("/search_products", params, %w[])
     end

@@ -175,7 +175,8 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 | 401 | `missing_api_key` | No API key was sent, or the key is invalid or revoked (`missing_api_key`, `invalid_api_key`). |
 | 402 | `credit_limit_reached` | The plan's credits for this period are used up. |
 | 403 | `account_banned` | The account that owns the key is suspended. |
-| 429 | `rate_limited` | Too many requests for this key. Wait the number of seconds in `Retry-After`. |
+| 410 | `cursor_expired` | The stored copy of the list this cursor walks is gone. Start the list again without cursor. |
+| 429 | `rate_limited` | Too many requests for this key (`rate_limited`), or too many at once for its plan (`concurrency_limited`). Wait the number of seconds in `Retry-After`. |
 | 502 | `scrape_failed` | The source site could not be read this time. Retrying later usually works. |
 
 ## Endpoint reference
@@ -200,6 +201,9 @@ Parameters:
 
 - `parent_id` (integer, optional): Example: `0`.
 - `q` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -213,7 +217,14 @@ Parameters:
       "name": "Giyim",
       "product_count": null
     }
-  ]
+  ],
+  "pagination": {
+    "count": null,
+    "has_more": null,
+    "next_cursor": null
+  },
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -244,6 +255,7 @@ Parameters:
 - `product_id` (integer, optional): Example: `1175412466`.
 - `merchant_id` (integer, optional): Example: `0`.
 - `include_description` (boolean, optional): Example: `true`.
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -352,7 +364,9 @@ Parameters:
   "description": null,
   "description_images": [
     "https://cdn.dsmcdn.com/brandcenter/temp-content-images/145/1d250fe2-3582-4c41-a2ce-c86b5f63fed8.jpg"
-  ]
+  ],
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -379,6 +393,9 @@ Parameters:
 - `page` (integer, optional): Example: `1`.
 - `page_size` (integer, optional): Example: `10`.
 - `seller_id` (integer, optional): Example: `0`.
+- `undefined` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -400,7 +417,14 @@ Parameters:
       "seller_id": 628292,
       "answered_in": "46 dakika içinde cevaplandı."
     }
-  ]
+  ],
+  "pagination": {
+    "count": null,
+    "has_more": null,
+    "next_cursor": null
+  },
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -432,6 +456,7 @@ Parameters:
 - `sort` (string, optional): Example: `recommended`.
 - `rating` (integer, optional): Example: `0`.
 - `with_media` (boolean, optional): Example: `false`.
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -471,7 +496,9 @@ Parameters:
       ],
       "trusted": true
     }
-  ]
+  ],
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -501,6 +528,9 @@ Parameters:
 - `category_ids` (string, optional)
 - `brand_ids` (string, optional)
 - `max_values` (integer, optional): Example: `50`.
+- `undefined` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -524,7 +554,14 @@ Parameters:
         }
       ]
     }
-  ]
+  ],
+  "pagination": {
+    "count": null,
+    "has_more": null,
+    "next_cursor": null
+  },
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -577,7 +614,9 @@ Parameters:
 - `gender_ids` (string, optional)
 - `color_ids` (string, optional)
 - `attributes` (string, optional)
-- `cursor` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -625,7 +664,14 @@ Parameters:
       },
       "sponsored": false
     }
-  ]
+  ],
+  "pagination": {
+    "count": null,
+    "has_more": null,
+    "next_cursor": null
+  },
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -638,7 +684,7 @@ Parameters:
 - [maviapi MCP server](https://maviapi.com/docs#mcp): the same API as tools for Claude, Cursor and other AI agents.
 - [All maviapi APIs](https://maviapi.com/apis?utm_source=github&utm_medium=readme&utm_campaign=sdk-trendyol). Need a website that is not there? [Ask for it](https://maviapi.com/?utm_source=github&utm_medium=readme&utm_campaign=sdk-trendyol) and get an API for it.
 
-Other unofficial SDKs: [Airbnb](https://github.com/maviapi-sdks/airbnb-unofficial-sdk) · [Booking.com](https://github.com/maviapi-sdks/booking-unofficial-sdk) · [GetYourGuide](https://github.com/maviapi-sdks/getyourguide-unofficial-sdk) · [Kiwi.com](https://github.com/maviapi-sdks/kiwi-unofficial-sdk) · [MarineTraffic](https://github.com/maviapi-sdks/marinetraffic-unofficial-sdk) · [Speedtest](https://github.com/maviapi-sdks/speedtest-unofficial-sdk) · [Trainline](https://github.com/maviapi-sdks/trainline-unofficial-sdk) · [Tripadvisor](https://github.com/maviapi-sdks/tripadvisor-unofficial-sdk) · [Yemeksepeti](https://github.com/maviapi-sdks/yemeksepeti-unofficial-sdk)
+Other unofficial SDKs: [Airbnb](https://github.com/maviapi-sdks/airbnb-unofficial-sdk) · [Booking.com](https://github.com/maviapi-sdks/booking-unofficial-sdk) · [GetYourGuide](https://github.com/maviapi-sdks/getyourguide-unofficial-sdk) · [Google Search](https://github.com/maviapi-sdks/google-search-unofficial-sdk) · [Kiwi.com](https://github.com/maviapi-sdks/kiwi-unofficial-sdk) · [MarineTraffic](https://github.com/maviapi-sdks/marinetraffic-unofficial-sdk) · [Speedtest](https://github.com/maviapi-sdks/speedtest-unofficial-sdk) · [Trainline](https://github.com/maviapi-sdks/trainline-unofficial-sdk) · [Tripadvisor](https://github.com/maviapi-sdks/tripadvisor-unofficial-sdk) · [Yemeksepeti](https://github.com/maviapi-sdks/yemeksepeti-unofficial-sdk)
 
 ## License
 

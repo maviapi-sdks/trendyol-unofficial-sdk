@@ -82,6 +82,9 @@ func New(apiKey string) *Client {
 //
 //   - parent_id (integer)
 //   - q (string)
+//   - undefined (string)
+//   - undefined (string)
+//   - undefined (string)
 func (c *Client) GetCategories(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/get_categories", params)
 }
@@ -116,6 +119,7 @@ func (c *Client) GetCategories(ctx context.Context, params Params) (json.RawMess
 //   - product_id (integer)
 //   - merchant_id (integer)
 //   - include_description (boolean)
+//   - undefined (string)
 func (c *Client) GetProduct(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/get_product", params)
 }
@@ -139,6 +143,9 @@ func (c *Client) GetProduct(ctx context.Context, params Params) (json.RawMessage
 //   - page (integer)
 //   - page_size (integer)
 //   - seller_id (integer)
+//   - undefined (string)
+//   - undefined (string)
+//   - undefined (string)
 func (c *Client) GetProductQuestions(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/get_product_questions", params)
 }
@@ -167,6 +174,7 @@ func (c *Client) GetProductQuestions(ctx context.Context, params Params) (json.R
 //   - sort (string)
 //   - rating (integer)
 //   - with_media (boolean)
+//   - undefined (string)
 func (c *Client) GetProductReviews(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/get_product_reviews", params)
 }
@@ -198,6 +206,9 @@ func (c *Client) GetProductReviews(ctx context.Context, params Params) (json.Raw
 //   - category_ids (string)
 //   - brand_ids (string)
 //   - max_values (integer)
+//   - undefined (string)
+//   - undefined (string)
+//   - undefined (string)
 func (c *Client) GetSearchFilters(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/get_search_filters", params)
 }
@@ -254,7 +265,9 @@ func (c *Client) GetSearchFilters(ctx context.Context, params Params) (json.RawM
 //   - gender_ids (string)
 //   - color_ids (string)
 //   - attributes (string)
-//   - cursor (string)
+//   - undefined (string)
+//   - undefined (string)
+//   - undefined (string)
 func (c *Client) SearchProducts(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/search_products", params)
 }

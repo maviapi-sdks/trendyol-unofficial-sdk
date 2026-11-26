@@ -54,12 +54,15 @@ class TrendyolClient
      * Parameters:
      *   $parent_id (integer)
      *   $q (string)
+     *   $undefined (string)
+     *   $undefined (string)
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function getCategories(?int $parent_id = null, ?string $q = null): array
+    public function getCategories(?int $parent_id = null, ?string $q = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/get_categories', ['parent_id' => $parent_id, 'q' => $q]);
+        return $this->get('/get_categories', ['parent_id' => $parent_id, 'q' => $q, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**
@@ -92,12 +95,13 @@ class TrendyolClient
      *   $product_id (integer)
      *   $merchant_id (integer)
      *   $include_description (boolean)
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function getProduct(?int $product_id = null, ?int $merchant_id = null, ?bool $include_description = null): array
+    public function getProduct(?int $product_id = null, ?int $merchant_id = null, ?bool $include_description = null, ?string $undefined = null): array
     {
-        return $this->get('/get_product', ['product_id' => $product_id, 'merchant_id' => $merchant_id, 'include_description' => $include_description]);
+        return $this->get('/get_product', ['product_id' => $product_id, 'merchant_id' => $merchant_id, 'include_description' => $include_description, undefined => $undefined]);
     }
 
     /**
@@ -119,12 +123,15 @@ class TrendyolClient
      *   $page (integer)
      *   $page_size (integer)
      *   $seller_id (integer)
+     *   $undefined (string)
+     *   $undefined (string)
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function getProductQuestions(?int $product_id = null, ?int $page = null, ?int $page_size = null, ?int $seller_id = null): array
+    public function getProductQuestions(?int $product_id = null, ?int $page = null, ?int $page_size = null, ?int $seller_id = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/get_product_questions', ['product_id' => $product_id, 'page' => $page, 'page_size' => $page_size, 'seller_id' => $seller_id]);
+        return $this->get('/get_product_questions', ['product_id' => $product_id, 'page' => $page, 'page_size' => $page_size, 'seller_id' => $seller_id, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**
@@ -151,12 +158,13 @@ class TrendyolClient
      *   $sort (string)
      *   $rating (integer)
      *   $with_media (boolean)
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function getProductReviews(?int $product_id = null, ?int $page = null, ?int $page_size = null, ?string $sort = null, ?int $rating = null, ?bool $with_media = null): array
+    public function getProductReviews(?int $product_id = null, ?int $page = null, ?int $page_size = null, ?string $sort = null, ?int $rating = null, ?bool $with_media = null, ?string $undefined = null): array
     {
-        return $this->get('/get_product_reviews', ['product_id' => $product_id, 'page' => $page, 'page_size' => $page_size, 'sort' => $sort, 'rating' => $rating, 'with_media' => $with_media]);
+        return $this->get('/get_product_reviews', ['product_id' => $product_id, 'page' => $page, 'page_size' => $page_size, 'sort' => $sort, 'rating' => $rating, 'with_media' => $with_media, undefined => $undefined]);
     }
 
     /**
@@ -186,12 +194,15 @@ class TrendyolClient
      *   $category_ids (string)
      *   $brand_ids (string)
      *   $max_values (integer)
+     *   $undefined (string)
+     *   $undefined (string)
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function getSearchFilters(?string $q = null, ?string $category_ids = null, ?string $brand_ids = null, ?int $max_values = null): array
+    public function getSearchFilters(?string $q = null, ?string $category_ids = null, ?string $brand_ids = null, ?int $max_values = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/get_search_filters', ['q' => $q, 'category_ids' => $category_ids, 'brand_ids' => $brand_ids, 'max_values' => $max_values]);
+        return $this->get('/get_search_filters', ['q' => $q, 'category_ids' => $category_ids, 'brand_ids' => $brand_ids, 'max_values' => $max_values, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**
@@ -246,13 +257,15 @@ class TrendyolClient
      *   $gender_ids (string)
      *   $color_ids (string)
      *   $attributes (string)
-     *   $cursor (string)
+     *   $undefined (string)
+     *   $undefined (string)
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function searchProducts(?string $q = null, ?int $page = null, ?string $sort = null, ?bool $include_sponsored = null, ?string $brand_ids = null, ?string $category_ids = null, ?float $min_price = null, ?float $max_price = null, ?float $min_rating = null, ?bool $free_shipping = null, ?int $merchant_id = null, ?string $gender_ids = null, ?string $color_ids = null, ?string $attributes = null, ?string $cursor = null): array
+    public function searchProducts(?string $q = null, ?int $page = null, ?string $sort = null, ?bool $include_sponsored = null, ?string $brand_ids = null, ?string $category_ids = null, ?float $min_price = null, ?float $max_price = null, ?float $min_rating = null, ?bool $free_shipping = null, ?int $merchant_id = null, ?string $gender_ids = null, ?string $color_ids = null, ?string $attributes = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/search_products', ['q' => $q, 'page' => $page, 'sort' => $sort, 'include_sponsored' => $include_sponsored, 'brand_ids' => $brand_ids, 'category_ids' => $category_ids, 'min_price' => $min_price, 'max_price' => $max_price, 'min_rating' => $min_rating, 'free_shipping' => $free_shipping, 'merchant_id' => $merchant_id, 'gender_ids' => $gender_ids, 'color_ids' => $color_ids, 'attributes' => $attributes, 'cursor' => $cursor]);
+        return $this->get('/search_products', ['q' => $q, 'page' => $page, 'sort' => $sort, 'include_sponsored' => $include_sponsored, 'brand_ids' => $brand_ids, 'category_ids' => $category_ids, 'min_price' => $min_price, 'max_price' => $max_price, 'min_rating' => $min_rating, 'free_shipping' => $free_shipping, 'merchant_id' => $merchant_id, 'gender_ids' => $gender_ids, 'color_ids' => $color_ids, 'attributes' => $attributes, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**

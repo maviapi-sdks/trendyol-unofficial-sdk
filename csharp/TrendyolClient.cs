@@ -56,6 +56,9 @@ public class TrendyolClient
     // Parameters:
     //   parent_id (integer)
     //   q (string)
+    //   undefined (string)
+    //   undefined (string)
+    //   undefined (string)
     public Task<JsonElement> GetCategoriesAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/get_categories", parameters, cancellationToken);
 
@@ -88,6 +91,7 @@ public class TrendyolClient
     //   product_id (integer)
     //   merchant_id (integer)
     //   include_description (boolean)
+    //   undefined (string)
     public Task<JsonElement> GetProductAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/get_product", parameters, cancellationToken);
 
@@ -109,6 +113,9 @@ public class TrendyolClient
     //   page (integer)
     //   page_size (integer)
     //   seller_id (integer)
+    //   undefined (string)
+    //   undefined (string)
+    //   undefined (string)
     public Task<JsonElement> GetProductQuestionsAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/get_product_questions", parameters, cancellationToken);
 
@@ -135,6 +142,7 @@ public class TrendyolClient
     //   sort (string)
     //   rating (integer)
     //   with_media (boolean)
+    //   undefined (string)
     public Task<JsonElement> GetProductReviewsAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/get_product_reviews", parameters, cancellationToken);
 
@@ -164,6 +172,9 @@ public class TrendyolClient
     //   category_ids (string)
     //   brand_ids (string)
     //   max_values (integer)
+    //   undefined (string)
+    //   undefined (string)
+    //   undefined (string)
     public Task<JsonElement> GetSearchFiltersAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/get_search_filters", parameters, cancellationToken);
 
@@ -218,7 +229,9 @@ public class TrendyolClient
     //   gender_ids (string)
     //   color_ids (string)
     //   attributes (string)
-    //   cursor (string)
+    //   undefined (string)
+    //   undefined (string)
+    //   undefined (string)
     public Task<JsonElement> SearchProductsAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/search_products", parameters, cancellationToken);
 
