@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trendyol API",
-    "version": "2026-11-18",
+    "version": "2026-12-02",
     "description": "Trendyol product data as JSON: search and browse products by keyword or category, product details with price and seller, customer reviews with ratings, answered questions, and the filters of any listing.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/trendyol",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -25,13 +25,14 @@
       "get": {
         "operationId": "getCategories",
         "summary": "Get Categories",
-        "description": "Trendyol product categories, for browsing with search_products(category_ids=...).\n\nparent_id: 0 = the main departments; otherwise a category id, whose sub-categories are returned\n    with their current product counts.\nq: optional search text; with parent_id=0 it returns the categories that match this search instead.\n\nReturns {parent_id, categories:[{id, name, product_count}]} (product_count is null for main departments).\n\nEach successful request uses 5 credits.",
+        "description": "Trendyol product categories, for browsing with search_products(category_ids=...).\n\nReturns {parent_id, categories:[{id, name, product_count}]} (product_count is null for main departments).\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
             "name": "parent_id",
             "in": "query",
             "required": false,
+            "description": "0 = the main departments; otherwise a category id, whose sub-categories are returned with their current product counts.",
             "schema": {
               "type": "integer",
               "default": 0
@@ -42,6 +43,7 @@
             "name": "q",
             "in": "query",
             "required": false,
+            "description": "optional search text; with parent_id=0 it returns the categories that match this search instead.",
             "schema": {
               "type": "string",
               "default": ""
@@ -194,13 +196,14 @@
       "get": {
         "operationId": "getProduct",
         "summary": "Get Product",
-        "description": "Full details of one Trendyol product.\n\nproduct_id: the product (content) id, as returned in `id` by search_products / list_products,\n    or the number after \"-p-\" in a trendyol.com product URL.\nmerchant_id: optional seller id to show that seller's offer; 0 = the default (buy-box) seller.\ninclude_description: also return the seller's rich description as plain text plus its images.\n\nReturns {id, name, url, brand, category, category_path, web_category_path, images, rating,\nrating_count, review_count, favorite_count, in_stock, price, selling_price, original_price,\ndiscount_percent, currency, seller:{id, name, official_name, city, score}, free_shipping,\nvariants:[{item_number, value, in_stock, price, barcode}], slicing_attributes, attributes{name: value},\nother_sellers:[{id, name, score, price, free_shipping}], promotions, product_group_id, product_code,\ndescription, description_images}. description is null when the product has none (or it could not be loaded).\n\nEach successful request uses 5 credits.",
+        "description": "Full details of one Trendyol product.\n\nReturns {id, name, url, brand, category, category_path, web_category_path, images, rating, rating_count, review_count, favorite_count, in_stock, price, selling_price, original_price, discount_percent, currency, seller:{id, name, official_name, city, score}, free_shipping, variants:[{item_number, value, in_stock, price, barcode}], slicing_attributes, attributes{name: value}, other_sellers:[{id, name, score, price, free_shipping}], promotions, product_group_id, product_code, description, description_images}. description is null when the product has none (or it could not be loaded).\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
             "name": "product_id",
             "in": "query",
             "required": false,
+            "description": "the product (content) id, as returned in `id` by search_products / list_products, or the number after \"-p-\" in a trendyol.com product URL.",
             "schema": {
               "type": "integer",
               "default": 1175412466
@@ -211,6 +214,7 @@
             "name": "merchant_id",
             "in": "query",
             "required": false,
+            "description": "optional seller id to show that seller's offer; 0 = the default (buy-box) seller.",
             "schema": {
               "type": "integer",
               "default": 0
@@ -221,6 +225,7 @@
             "name": "include_description",
             "in": "query",
             "required": false,
+            "description": "also return the seller's rich description as plain text plus its images.",
             "schema": {
               "type": "boolean",
               "default": true
@@ -927,13 +932,14 @@
       "get": {
         "operationId": "getProductQuestions",
         "summary": "Get Product Questions",
-        "description": "Answered customer questions about a Trendyol product (questions buyers asked and the seller's answers).\n\nproduct_id: product id from search_products / get_product.\npage: 1-based page number; page_size: questions per page (1-50).\nseller_id: only questions answered by this seller; 0 = all sellers.\n\nReturns {product_id, page, total_pages, total, questions:[{id, question, asked_by, asked_at (ISO UTC),\nanswer, seller, seller_id, answered_in}]}.\n\nEach successful request uses 5 credits.",
+        "description": "Answered customer questions about a Trendyol product (questions buyers asked and the seller's answers).\n\nReturns {product_id, page, total_pages, total, questions:[{id, question, asked_by, asked_at (ISO UTC), answer, seller, seller_id, answered_in}]}.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
             "name": "product_id",
             "in": "query",
             "required": false,
+            "description": "product id from search_products / get_product.",
             "schema": {
               "type": "integer",
               "default": 975557855
@@ -944,6 +950,7 @@
             "name": "page",
             "in": "query",
             "required": false,
+            "description": "1-based page number",
             "schema": {
               "type": "integer",
               "default": 1
@@ -954,6 +961,7 @@
             "name": "page_size",
             "in": "query",
             "required": false,
+            "description": "questions per page (1-50).",
             "schema": {
               "type": "integer",
               "default": 10
@@ -964,6 +972,7 @@
             "name": "seller_id",
             "in": "query",
             "required": false,
+            "description": "only questions answered by this seller; 0 = all sellers.",
             "schema": {
               "type": "integer",
               "default": 0
@@ -1175,13 +1184,14 @@
       "get": {
         "operationId": "getProductReviews",
         "summary": "Get Product Reviews",
-        "description": "Customer reviews of one Trendyol product, with the rating summary.\n\nproduct_id: product id from search_products / get_product.\npage: 1-based page number; page_size: reviews per page (1-50).\nsort: recommended (site default) | newest | oldest.\nrating: only reviews with this star rating (1-5); 0 = all.\nwith_media: only reviews that have photos/videos.\n\nReturns {product_id, page, total_pages, average_rating, rating_count, review_count, rating_counts{star: n},\ntopics:[{name, count}], reviews:[{id, rating, comment, author, created_at (ISO UTC), likes, seller,\nmedia:[url], trusted}]}.\n\nEach successful request uses 5 credits.",
+        "description": "Customer reviews of one Trendyol product, with the rating summary.\n\nReturns {product_id, page, total_pages, average_rating, rating_count, review_count, rating_counts{star: n}, topics:[{name, count}], reviews:[{id, rating, comment, author, created_at (ISO UTC), likes, seller, media:[url], trusted}]}.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
             "name": "product_id",
             "in": "query",
             "required": false,
+            "description": "product id from search_products / get_product.",
             "schema": {
               "type": "integer",
               "default": 975557855
@@ -1192,6 +1202,7 @@
             "name": "page",
             "in": "query",
             "required": false,
+            "description": "1-based page number",
             "schema": {
               "type": "integer",
               "default": 1
@@ -1202,6 +1213,7 @@
             "name": "page_size",
             "in": "query",
             "required": false,
+            "description": "reviews per page (1-50).",
             "schema": {
               "type": "integer",
               "default": 20
@@ -1212,6 +1224,7 @@
             "name": "sort",
             "in": "query",
             "required": false,
+            "description": "recommended (site default) | newest | oldest.",
             "schema": {
               "type": "string",
               "default": "recommended"
@@ -1222,6 +1235,7 @@
             "name": "rating",
             "in": "query",
             "required": false,
+            "description": "only reviews with this star rating (1-5); 0 = all.",
             "schema": {
               "type": "integer",
               "default": 0
@@ -1232,6 +1246,7 @@
             "name": "with_media",
             "in": "query",
             "required": false,
+            "description": "only reviews that have photos/videos.",
             "schema": {
               "type": "boolean",
               "default": false
@@ -1512,13 +1527,14 @@
       "get": {
         "operationId": "getSearchFilters",
         "summary": "Get Search Filters",
-        "description": "Filters available for a search or category listing, with ids and product counts, to feed search_products.\n\nq: search text (\"\" to browse by category_ids / brand_ids alone).\ncategory_ids / brand_ids: optional comma-separated ids to narrow the context (same as search_products).\nmax_values: maximum values returned per filter group (0 = all).\n\nReturns {total, filters:[{title, type, param, attribute_id, values:[{id, name, count, selected}]}]}.\n`param` names the search_products argument to use: brand_ids, category_ids, gender_ids, color_ids,\nmin_rating, price (use the \"min-max\" id with min_price/max_price), merchant_badge, tag, toggle,\nor attributes (pass \"attribute_id|value id\"). Groups with param \"toggle\", \"tag\", \"merchant_badge\"\nor \"variants\" (sizes) are informational only: search_products has no argument for them.\n\nEach successful request uses 5 credits.",
+        "description": "Filters available for a search or category listing, with ids and product counts, to feed search_products.\n\nReturns {total, filters:[{title, type, param, attribute_id, values:[{id, name, count, selected}]}]}. `param` names the search_products argument to use: brand_ids, category_ids, gender_ids, color_ids, min_rating, price (use the \"min-max\" id with min_price/max_price), merchant_badge, tag, toggle, or attributes (pass \"attribute_id|value id\"). Groups with param \"toggle\", \"tag\", \"merchant_badge\" or \"variants\" (sizes) are informational only: search_products has no argument for them.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
             "name": "q",
             "in": "query",
             "required": false,
+            "description": "search text (\"\" to browse by category_ids / brand_ids alone).",
             "schema": {
               "type": "string",
               "default": "telefon"
@@ -1529,6 +1545,7 @@
             "name": "category_ids",
             "in": "query",
             "required": false,
+            "description": "optional comma-separated ids to narrow the context (same as search_products).",
             "schema": {
               "type": "string",
               "default": ""
@@ -1539,6 +1556,7 @@
             "name": "brand_ids",
             "in": "query",
             "required": false,
+            "description": "optional comma-separated ids to narrow the context (same as search_products).",
             "schema": {
               "type": "string",
               "default": ""
@@ -1549,6 +1567,7 @@
             "name": "max_values",
             "in": "query",
             "required": false,
+            "description": "maximum values returned per filter group (0 = all).",
             "schema": {
               "type": "integer",
               "default": 50
@@ -1754,13 +1773,14 @@
       "get": {
         "operationId": "searchProducts",
         "summary": "Search Products",
-        "description": "Search or browse Trendyol products; 36 cards per page (fewer if sponsored ones are dropped).\n\nq: search text (Turkish works best, e.g. \"telefon\", \"elbise\", \"kulaklık\"). May be empty (\"\")\n    when browsing by category_ids / brand_ids / merchant_id alone.\npage: 1-based page number (check has_next).\ncursor: for gap-free paging, pass the previous response's next_cursor together with page+1 (as the site's\n    infinite scroll does); without it, deep pages may skip or repeat a few organic results.\nsort: relevance | price_asc | price_desc | newest | best_seller | most_favourite | most_rated.\ninclude_sponsored: keep sponsored (ad) product cards, flagged with sponsored=true.\nFilters (ids come from get_search_filters):\nbrand_ids: comma-separated brand ids, e.g. \"794\" (Samsung) or \"794,101470\".\ncategory_ids: comma-separated category ids, e.g. \"103498\" (Cep Telefonu).\nmin_price / max_price: price range in TL (0 = no bound).\nmin_rating: minimum product rating, one of 3, 4, 4.5.\nfree_shipping: only products with free shipping.\nmerchant_id: only products sold by this seller id (e.g. 968 = Trendyol).\ngender_ids: comma-separated, 1 = women, 2 = men, 3 = kids.\ncolor_ids: comma-separated colour ids (e.g. 3 = white/Beyaz).\nattributes: \"attributeId|valueId\", e.g. \"523|24664\" (RAM = 4 GB); repeat values as \"523|24664,24665\".\n\nReturns {query, title, page, sort, total, total_text, has_next, next_cursor, applied_filters, products:[{id, name, brand,\nofficial_seller, category, price, original_price, discount_percent, promotions, currency, rating,\nrating_count, image, images, url, merchant_id, group_id, free_shipping, attributes, sponsored}]}.\ntotal is capped at 100000 by the site. Use a product's id with get_product.\n\nEach successful request uses 5 credits.",
+        "description": "Search or browse Trendyol products; 36 cards per page (fewer if sponsored ones are dropped).\n\nFilters (ids come from get_search_filters):\n\nReturns {query, title, page, sort, total, total_text, has_next, next_cursor, applied_filters, products:[{id, name, brand, official_seller, category, price, original_price, discount_percent, promotions, currency, rating, rating_count, image, images, url, merchant_id, group_id, free_shipping, attributes, sponsored}]}. total is capped at 100000 by the site. Use a product's id with get_product.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
             "name": "q",
             "in": "query",
             "required": false,
+            "description": "search text (Turkish works best, e.g. \"telefon\", \"elbise\", \"kulaklık\"). May be empty (\"\") when browsing by category_ids / brand_ids / merchant_id alone.",
             "schema": {
               "type": "string",
               "default": "telefon"
@@ -1771,6 +1791,7 @@
             "name": "page",
             "in": "query",
             "required": false,
+            "description": "1-based page number (check has_next).",
             "schema": {
               "type": "integer",
               "default": 1
@@ -1781,6 +1802,7 @@
             "name": "sort",
             "in": "query",
             "required": false,
+            "description": "relevance | price_asc | price_desc | newest | best_seller | most_favourite | most_rated.",
             "schema": {
               "type": "string",
               "default": "relevance"
@@ -1791,6 +1813,7 @@
             "name": "include_sponsored",
             "in": "query",
             "required": false,
+            "description": "keep sponsored (ad) product cards, flagged with sponsored=true.",
             "schema": {
               "type": "boolean",
               "default": true
@@ -1801,6 +1824,7 @@
             "name": "brand_ids",
             "in": "query",
             "required": false,
+            "description": "comma-separated brand ids, e.g. \"794\" (Samsung) or \"794,101470\".",
             "schema": {
               "type": "string",
               "default": ""
@@ -1811,6 +1835,7 @@
             "name": "category_ids",
             "in": "query",
             "required": false,
+            "description": "comma-separated category ids, e.g. \"103498\" (Cep Telefonu).",
             "schema": {
               "type": "string",
               "default": ""
@@ -1821,6 +1846,7 @@
             "name": "min_price",
             "in": "query",
             "required": false,
+            "description": "price range in TL (0 = no bound).",
             "schema": {
               "type": "number",
               "default": 0
@@ -1831,6 +1857,7 @@
             "name": "max_price",
             "in": "query",
             "required": false,
+            "description": "price range in TL (0 = no bound).",
             "schema": {
               "type": "number",
               "default": 0
@@ -1841,6 +1868,7 @@
             "name": "min_rating",
             "in": "query",
             "required": false,
+            "description": "minimum product rating, one of 3, 4, 4.5.",
             "schema": {
               "type": "number",
               "default": 0
@@ -1851,6 +1879,7 @@
             "name": "free_shipping",
             "in": "query",
             "required": false,
+            "description": "only products with free shipping.",
             "schema": {
               "type": "boolean",
               "default": false
@@ -1861,6 +1890,7 @@
             "name": "merchant_id",
             "in": "query",
             "required": false,
+            "description": "only products sold by this seller id (e.g. 968 = Trendyol).",
             "schema": {
               "type": "integer",
               "default": 0
@@ -1871,6 +1901,7 @@
             "name": "gender_ids",
             "in": "query",
             "required": false,
+            "description": "comma-separated, 1 = women, 2 = men, 3 = kids.",
             "schema": {
               "type": "string",
               "default": ""
@@ -1881,6 +1912,7 @@
             "name": "color_ids",
             "in": "query",
             "required": false,
+            "description": "comma-separated colour ids (e.g. 3 = white/Beyaz).",
             "schema": {
               "type": "string",
               "default": ""
@@ -1891,6 +1923,7 @@
             "name": "attributes",
             "in": "query",
             "required": false,
+            "description": "\"attributeId|valueId\", e.g. \"523|24664\" (RAM = 4 GB); repeat values as \"523|24664,24665\".",
             "schema": {
               "type": "string",
               "default": ""

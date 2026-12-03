@@ -181,15 +181,11 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/trendyol`. API version 2026-11-18. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/trendyol`. API version 2026-12-02. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /get_categories`
 
 Trendyol product categories, for browsing with search_products(category_ids=...).
-
-parent_id: 0 = the main departments; otherwise a category id, whose sub-categories are returned
-    with their current product counts.
-q: optional search text; with parent_id=0 it returns the categories that match this search instead.
 
 Returns {parent_id, categories:[{id, name, product_count}]} (product_count is null for main departments).
 
@@ -199,8 +195,8 @@ Methods: `get_categories` (Python, Ruby) · `getCategories` (JavaScript/TypeScri
 
 Parameters:
 
-- `parent_id` (integer, optional): Example: `0`.
-- `q` (string, optional)
+- `parent_id` (integer, optional): 0 = the main departments; otherwise a category id, whose sub-categories are returned with their current product counts. Example: `0`.
+- `q` (string, optional): optional search text; with parent_id=0 it returns the categories that match this search instead.
 - `undefined` (string, optional)
 - `undefined` (string, optional)
 - `undefined` (string, optional)
@@ -234,17 +230,7 @@ Parameters:
 
 Full details of one Trendyol product.
 
-product_id: the product (content) id, as returned in `id` by search_products / list_products,
-    or the number after "-p-" in a trendyol.com product URL.
-merchant_id: optional seller id to show that seller's offer; 0 = the default (buy-box) seller.
-include_description: also return the seller's rich description as plain text plus its images.
-
-Returns {id, name, url, brand, category, category_path, web_category_path, images, rating,
-rating_count, review_count, favorite_count, in_stock, price, selling_price, original_price,
-discount_percent, currency, seller:{id, name, official_name, city, score}, free_shipping,
-variants:[{item_number, value, in_stock, price, barcode}], slicing_attributes, attributes{name: value},
-other_sellers:[{id, name, score, price, free_shipping}], promotions, product_group_id, product_code,
-description, description_images}. description is null when the product has none (or it could not be loaded).
+Returns {id, name, url, brand, category, category_path, web_category_path, images, rating, rating_count, review_count, favorite_count, in_stock, price, selling_price, original_price, discount_percent, currency, seller:{id, name, official_name, city, score}, free_shipping, variants:[{item_number, value, in_stock, price, barcode}], slicing_attributes, attributes{name: value}, other_sellers:[{id, name, score, price, free_shipping}], promotions, product_group_id, product_code, description, description_images}. description is null when the product has none (or it could not be loaded).
 
 Each successful request uses 5 credits.
 
@@ -252,9 +238,9 @@ Methods: `get_product` (Python, Ruby) · `getProduct` (JavaScript/TypeScript, PH
 
 Parameters:
 
-- `product_id` (integer, optional): Example: `1175412466`.
-- `merchant_id` (integer, optional): Example: `0`.
-- `include_description` (boolean, optional): Example: `true`.
+- `product_id` (integer, optional): the product (content) id, as returned in `id` by search_products / list_products, or the number after "-p-" in a trendyol.com product URL. Example: `1175412466`.
+- `merchant_id` (integer, optional): optional seller id to show that seller's offer; 0 = the default (buy-box) seller. Example: `0`.
+- `include_description` (boolean, optional): also return the seller's rich description as plain text plus its images. Example: `true`.
 - `undefined` (string, optional)
 
 <details>
@@ -376,12 +362,7 @@ Parameters:
 
 Answered customer questions about a Trendyol product (questions buyers asked and the seller's answers).
 
-product_id: product id from search_products / get_product.
-page: 1-based page number; page_size: questions per page (1-50).
-seller_id: only questions answered by this seller; 0 = all sellers.
-
-Returns {product_id, page, total_pages, total, questions:[{id, question, asked_by, asked_at (ISO UTC),
-answer, seller, seller_id, answered_in}]}.
+Returns {product_id, page, total_pages, total, questions:[{id, question, asked_by, asked_at (ISO UTC), answer, seller, seller_id, answered_in}]}.
 
 Each successful request uses 5 credits.
 
@@ -389,10 +370,10 @@ Methods: `get_product_questions` (Python, Ruby) · `getProductQuestions` (JavaSc
 
 Parameters:
 
-- `product_id` (integer, optional): Example: `975557855`.
-- `page` (integer, optional): Example: `1`.
-- `page_size` (integer, optional): Example: `10`.
-- `seller_id` (integer, optional): Example: `0`.
+- `product_id` (integer, optional): product id from search_products / get_product. Example: `975557855`.
+- `page` (integer, optional): 1-based page number. Example: `1`.
+- `page_size` (integer, optional): questions per page (1-50). Example: `10`.
+- `seller_id` (integer, optional): only questions answered by this seller; 0 = all sellers. Example: `0`.
 - `undefined` (string, optional)
 - `undefined` (string, optional)
 - `undefined` (string, optional)
@@ -434,15 +415,7 @@ Parameters:
 
 Customer reviews of one Trendyol product, with the rating summary.
 
-product_id: product id from search_products / get_product.
-page: 1-based page number; page_size: reviews per page (1-50).
-sort: recommended (site default) | newest | oldest.
-rating: only reviews with this star rating (1-5); 0 = all.
-with_media: only reviews that have photos/videos.
-
-Returns {product_id, page, total_pages, average_rating, rating_count, review_count, rating_counts{star: n},
-topics:[{name, count}], reviews:[{id, rating, comment, author, created_at (ISO UTC), likes, seller,
-media:[url], trusted}]}.
+Returns {product_id, page, total_pages, average_rating, rating_count, review_count, rating_counts{star: n}, topics:[{name, count}], reviews:[{id, rating, comment, author, created_at (ISO UTC), likes, seller, media:[url], trusted}]}.
 
 Each successful request uses 5 credits.
 
@@ -450,12 +423,12 @@ Methods: `get_product_reviews` (Python, Ruby) · `getProductReviews` (JavaScript
 
 Parameters:
 
-- `product_id` (integer, optional): Example: `975557855`.
-- `page` (integer, optional): Example: `1`.
-- `page_size` (integer, optional): Example: `20`.
-- `sort` (string, optional): Example: `recommended`.
-- `rating` (integer, optional): Example: `0`.
-- `with_media` (boolean, optional): Example: `false`.
+- `product_id` (integer, optional): product id from search_products / get_product. Example: `975557855`.
+- `page` (integer, optional): 1-based page number. Example: `1`.
+- `page_size` (integer, optional): reviews per page (1-50). Example: `20`.
+- `sort` (string, optional): recommended (site default) | newest | oldest. Example: `recommended`.
+- `rating` (integer, optional): only reviews with this star rating (1-5); 0 = all. Example: `0`.
+- `with_media` (boolean, optional): only reviews that have photos/videos. Example: `false`.
 - `undefined` (string, optional)
 
 <details>
@@ -508,15 +481,7 @@ Parameters:
 
 Filters available for a search or category listing, with ids and product counts, to feed search_products.
 
-q: search text ("" to browse by category_ids / brand_ids alone).
-category_ids / brand_ids: optional comma-separated ids to narrow the context (same as search_products).
-max_values: maximum values returned per filter group (0 = all).
-
-Returns {total, filters:[{title, type, param, attribute_id, values:[{id, name, count, selected}]}]}.
-`param` names the search_products argument to use: brand_ids, category_ids, gender_ids, color_ids,
-min_rating, price (use the "min-max" id with min_price/max_price), merchant_badge, tag, toggle,
-or attributes (pass "attribute_id|value id"). Groups with param "toggle", "tag", "merchant_badge"
-or "variants" (sizes) are informational only: search_products has no argument for them.
+Returns {total, filters:[{title, type, param, attribute_id, values:[{id, name, count, selected}]}]}. `param` names the search_products argument to use: brand_ids, category_ids, gender_ids, color_ids, min_rating, price (use the "min-max" id with min_price/max_price), merchant_badge, tag, toggle, or attributes (pass "attribute_id|value id"). Groups with param "toggle", "tag", "merchant_badge" or "variants" (sizes) are informational only: search_products has no argument for them.
 
 Each successful request uses 5 credits.
 
@@ -524,10 +489,10 @@ Methods: `get_search_filters` (Python, Ruby) · `getSearchFilters` (JavaScript/T
 
 Parameters:
 
-- `q` (string, optional): Example: `telefon`.
-- `category_ids` (string, optional)
-- `brand_ids` (string, optional)
-- `max_values` (integer, optional): Example: `50`.
+- `q` (string, optional): search text ("" to browse by category_ids / brand_ids alone). Example: `telefon`.
+- `category_ids` (string, optional): optional comma-separated ids to narrow the context (same as search_products).
+- `brand_ids` (string, optional): optional comma-separated ids to narrow the context (same as search_products).
+- `max_values` (integer, optional): maximum values returned per filter group (0 = all). Example: `50`.
 - `undefined` (string, optional)
 - `undefined` (string, optional)
 - `undefined` (string, optional)
@@ -571,28 +536,9 @@ Parameters:
 
 Search or browse Trendyol products; 36 cards per page (fewer if sponsored ones are dropped).
 
-q: search text (Turkish works best, e.g. "telefon", "elbise", "kulaklık"). May be empty ("")
-    when browsing by category_ids / brand_ids / merchant_id alone.
-page: 1-based page number (check has_next).
-cursor: for gap-free paging, pass the previous response's next_cursor together with page+1 (as the site's
-    infinite scroll does); without it, deep pages may skip or repeat a few organic results.
-sort: relevance | price_asc | price_desc | newest | best_seller | most_favourite | most_rated.
-include_sponsored: keep sponsored (ad) product cards, flagged with sponsored=true.
 Filters (ids come from get_search_filters):
-brand_ids: comma-separated brand ids, e.g. "794" (Samsung) or "794,101470".
-category_ids: comma-separated category ids, e.g. "103498" (Cep Telefonu).
-min_price / max_price: price range in TL (0 = no bound).
-min_rating: minimum product rating, one of 3, 4, 4.5.
-free_shipping: only products with free shipping.
-merchant_id: only products sold by this seller id (e.g. 968 = Trendyol).
-gender_ids: comma-separated, 1 = women, 2 = men, 3 = kids.
-color_ids: comma-separated colour ids (e.g. 3 = white/Beyaz).
-attributes: "attributeId|valueId", e.g. "523|24664" (RAM = 4 GB); repeat values as "523|24664,24665".
 
-Returns {query, title, page, sort, total, total_text, has_next, next_cursor, applied_filters, products:[{id, name, brand,
-official_seller, category, price, original_price, discount_percent, promotions, currency, rating,
-rating_count, image, images, url, merchant_id, group_id, free_shipping, attributes, sponsored}]}.
-total is capped at 100000 by the site. Use a product's id with get_product.
+Returns {query, title, page, sort, total, total_text, has_next, next_cursor, applied_filters, products:[{id, name, brand, official_seller, category, price, original_price, discount_percent, promotions, currency, rating, rating_count, image, images, url, merchant_id, group_id, free_shipping, attributes, sponsored}]}. total is capped at 100000 by the site. Use a product's id with get_product.
 
 Each successful request uses 5 credits.
 
@@ -600,20 +546,20 @@ Methods: `search_products` (Python, Ruby) · `searchProducts` (JavaScript/TypeSc
 
 Parameters:
 
-- `q` (string, optional): Example: `telefon`.
-- `page` (integer, optional): Example: `1`.
-- `sort` (string, optional): Example: `relevance`.
-- `include_sponsored` (boolean, optional): Example: `true`.
-- `brand_ids` (string, optional)
-- `category_ids` (string, optional)
-- `min_price` (number, optional): Example: `0`.
-- `max_price` (number, optional): Example: `0`.
-- `min_rating` (number, optional): Example: `0`.
-- `free_shipping` (boolean, optional): Example: `false`.
-- `merchant_id` (integer, optional): Example: `0`.
-- `gender_ids` (string, optional)
-- `color_ids` (string, optional)
-- `attributes` (string, optional)
+- `q` (string, optional): search text (Turkish works best, e.g. "telefon", "elbise", "kulaklık"). May be empty ("") when browsing by category_ids / brand_ids / merchant_id alone. Example: `telefon`.
+- `page` (integer, optional): 1-based page number (check has_next). Example: `1`.
+- `sort` (string, optional): relevance | price_asc | price_desc | newest | best_seller | most_favourite | most_rated. Example: `relevance`.
+- `include_sponsored` (boolean, optional): keep sponsored (ad) product cards, flagged with sponsored=true. Example: `true`.
+- `brand_ids` (string, optional): comma-separated brand ids, e.g. "794" (Samsung) or "794,101470".
+- `category_ids` (string, optional): comma-separated category ids, e.g. "103498" (Cep Telefonu).
+- `min_price` (number, optional): price range in TL (0 = no bound). Example: `0`.
+- `max_price` (number, optional): price range in TL (0 = no bound). Example: `0`.
+- `min_rating` (number, optional): minimum product rating, one of 3, 4, 4.5. Example: `0`.
+- `free_shipping` (boolean, optional): only products with free shipping. Example: `false`.
+- `merchant_id` (integer, optional): only products sold by this seller id (e.g. 968 = Trendyol). Example: `0`.
+- `gender_ids` (string, optional): comma-separated, 1 = women, 2 = men, 3 = kids.
+- `color_ids` (string, optional): comma-separated colour ids (e.g. 3 = white/Beyaz).
+- `attributes` (string, optional): "attributeId|valueId", e.g. "523|24664" (RAM = 4 GB); repeat values as "523|24664,24665".
 - `undefined` (string, optional)
 - `undefined` (string, optional)
 - `undefined` (string, optional)
