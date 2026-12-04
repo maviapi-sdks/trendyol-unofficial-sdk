@@ -50,15 +50,23 @@ class TrendyolClient
      *     sub-categories are returned with their current product counts
      *   $q (string): optional search text; with parent_id=0 it returns the categories
      *     that match this search instead
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function getCategories(?int $parent_id = null, ?string $q = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function getCategories(?int $parent_id = null, ?string $q = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/get_categories', ['parent_id' => $parent_id, 'q' => $q, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/get_categories', ['parent_id' => $parent_id, 'q' => $q, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -83,13 +91,15 @@ class TrendyolClient
      *     default (buy-box) seller
      *   $include_description (boolean): also return the seller's rich description as
      *     plain text plus its images
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function getProduct(?int $product_id = null, ?int $merchant_id = null, ?bool $include_description = null, ?string $undefined = null): array
+    public function getProduct(?int $product_id = null, ?int $merchant_id = null, ?bool $include_description = null, ?int $max_age = null): array
     {
-        return $this->get('/get_product', ['product_id' => $product_id, 'merchant_id' => $merchant_id, 'include_description' => $include_description, undefined => $undefined]);
+        return $this->get('/get_product', ['product_id' => $product_id, 'merchant_id' => $merchant_id, 'include_description' => $include_description, 'max_age' => $max_age]);
     }
 
     /**
@@ -106,15 +116,23 @@ class TrendyolClient
      *   $page (integer): 1-based page number
      *   $page_size (integer): questions per page (1-50)
      *   $seller_id (integer): only questions answered by this seller; 0 = all sellers
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function getProductQuestions(?int $product_id = null, ?int $page = null, ?int $page_size = null, ?int $seller_id = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function getProductQuestions(?int $product_id = null, ?int $page = null, ?int $page_size = null, ?int $seller_id = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/get_product_questions', ['product_id' => $product_id, 'page' => $page, 'page_size' => $page_size, 'seller_id' => $seller_id, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/get_product_questions', ['product_id' => $product_id, 'page' => $page, 'page_size' => $page_size, 'seller_id' => $seller_id, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -133,13 +151,15 @@ class TrendyolClient
      *   $sort (string): recommended (site default) | newest | oldest
      *   $rating (integer): only reviews with this star rating (1-5); 0 = all
      *   $with_media (boolean): only reviews that have photos/videos
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function getProductReviews(?int $product_id = null, ?int $page = null, ?int $page_size = null, ?string $sort = null, ?int $rating = null, ?bool $with_media = null, ?string $undefined = null): array
+    public function getProductReviews(?int $product_id = null, ?int $page = null, ?int $page_size = null, ?string $sort = null, ?int $rating = null, ?bool $with_media = null, ?int $max_age = null): array
     {
-        return $this->get('/get_product_reviews', ['product_id' => $product_id, 'page' => $page, 'page_size' => $page_size, 'sort' => $sort, 'rating' => $rating, 'with_media' => $with_media, undefined => $undefined]);
+        return $this->get('/get_product_reviews', ['product_id' => $product_id, 'page' => $page, 'page_size' => $page_size, 'sort' => $sort, 'rating' => $rating, 'with_media' => $with_media, 'max_age' => $max_age]);
     }
 
     /**
@@ -162,15 +182,23 @@ class TrendyolClient
      *   $brand_ids (string): optional comma-separated ids to narrow the context (same as
      *     search_products)
      *   $max_values (integer): maximum values returned per filter group (0 = all)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function getSearchFilters(?string $q = null, ?string $category_ids = null, ?string $brand_ids = null, ?int $max_values = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function getSearchFilters(?string $q = null, ?string $category_ids = null, ?string $brand_ids = null, ?int $max_values = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/get_search_filters', ['q' => $q, 'category_ids' => $category_ids, 'brand_ids' => $brand_ids, 'max_values' => $max_values, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/get_search_filters', ['q' => $q, 'category_ids' => $category_ids, 'brand_ids' => $brand_ids, 'max_values' => $max_values, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -210,15 +238,23 @@ class TrendyolClient
      *   $color_ids (string): comma-separated colour ids (e.g. 3 = white/Beyaz)
      *   $attributes (string): "attributeId|valueId", e.g. "523|24664" (RAM = 4 GB);
      *     repeat values as "523|24664,24665"
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function searchProducts(?string $q = null, ?int $page = null, ?string $sort = null, ?bool $include_sponsored = null, ?string $brand_ids = null, ?string $category_ids = null, ?float $min_price = null, ?float $max_price = null, ?float $min_rating = null, ?bool $free_shipping = null, ?int $merchant_id = null, ?string $gender_ids = null, ?string $color_ids = null, ?string $attributes = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function searchProducts(?string $q = null, ?int $page = null, ?string $sort = null, ?bool $include_sponsored = null, ?string $brand_ids = null, ?string $category_ids = null, ?float $min_price = null, ?float $max_price = null, ?float $min_rating = null, ?bool $free_shipping = null, ?int $merchant_id = null, ?string $gender_ids = null, ?string $color_ids = null, ?string $attributes = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/search_products', ['q' => $q, 'page' => $page, 'sort' => $sort, 'include_sponsored' => $include_sponsored, 'brand_ids' => $brand_ids, 'category_ids' => $category_ids, 'min_price' => $min_price, 'max_price' => $max_price, 'min_rating' => $min_rating, 'free_shipping' => $free_shipping, 'merchant_id' => $merchant_id, 'gender_ids' => $gender_ids, 'color_ids' => $color_ids, 'attributes' => $attributes, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/search_products', ['q' => $q, 'page' => $page, 'sort' => $sort, 'include_sponsored' => $include_sponsored, 'brand_ids' => $brand_ids, 'category_ids' => $category_ids, 'min_price' => $min_price, 'max_price' => $max_price, 'min_rating' => $min_rating, 'free_shipping' => $free_shipping, 'merchant_id' => $merchant_id, 'gender_ids' => $gender_ids, 'color_ids' => $color_ids, 'attributes' => $attributes, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**

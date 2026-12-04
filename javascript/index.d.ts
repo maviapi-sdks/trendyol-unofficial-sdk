@@ -27,9 +27,26 @@ export interface GetCategoriesParams {
    * search instead
    */
   "q"?: string;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface GetProductParams {
@@ -46,7 +63,12 @@ export interface GetProductParams {
    * also return the seller's rich description as plain text plus its images
    */
   "include_description"?: boolean;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface GetProductQuestionsParams {
@@ -66,9 +88,26 @@ export interface GetProductQuestionsParams {
    * only questions answered by this seller; 0 = all sellers
    */
   "seller_id"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface GetProductReviewsParams {
@@ -96,7 +135,12 @@ export interface GetProductReviewsParams {
    * only reviews that have photos/videos
    */
   "with_media"?: boolean;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface GetSearchFiltersParams {
@@ -116,9 +160,26 @@ export interface GetSearchFiltersParams {
    * maximum values returned per filter group (0 = all)
    */
   "max_values"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface SearchProductsParams {
@@ -181,9 +242,26 @@ export interface SearchProductsParams {
    * "523|24664,24665"
    */
   "attributes"?: string;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export declare class TrendyolClient {
@@ -202,9 +280,17 @@ export declare class TrendyolClient {
    *     sub-categories are returned with their current product counts
    *   q (string): optional search text; with parent_id=0 it returns the categories
    *     that match this search instead
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   getCategories(params?: GetCategoriesParams): Promise<Record<string, any>>;
   /**
@@ -229,7 +315,9 @@ export declare class TrendyolClient {
    *     default (buy-box) seller
    *   include_description (boolean): also return the seller's rich description as
    *     plain text plus its images
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   getProduct(params?: GetProductParams): Promise<Record<string, any>>;
   /**
@@ -246,9 +334,17 @@ export declare class TrendyolClient {
    *   page (integer): 1-based page number
    *   page_size (integer): questions per page (1-50)
    *   seller_id (integer): only questions answered by this seller; 0 = all sellers
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   getProductQuestions(params?: GetProductQuestionsParams): Promise<Record<string, any>>;
   /**
@@ -267,7 +363,9 @@ export declare class TrendyolClient {
    *   sort (string): recommended (site default) | newest | oldest
    *   rating (integer): only reviews with this star rating (1-5); 0 = all
    *   with_media (boolean): only reviews that have photos/videos
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   getProductReviews(params?: GetProductReviewsParams): Promise<Record<string, any>>;
   /**
@@ -290,9 +388,17 @@ export declare class TrendyolClient {
    *   brand_ids (string): optional comma-separated ids to narrow the context (same as
    *     search_products)
    *   max_values (integer): maximum values returned per filter group (0 = all)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   getSearchFilters(params?: GetSearchFiltersParams): Promise<Record<string, any>>;
   /**
@@ -332,9 +438,17 @@ export declare class TrendyolClient {
    *   color_ids (string): comma-separated colour ids (e.g. 3 = white/Beyaz)
    *   attributes (string): "attributeId|valueId", e.g. "523|24664" (RAM = 4 GB);
    *     repeat values as "523|24664,24665"
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   searchProducts(params?: SearchProductsParams): Promise<Record<string, any>>;
 }

@@ -49,7 +49,7 @@ class TrendyolClient:
         self.base_url = root.rstrip("/") + "/v1/sites/trendyol"
         self.timeout = timeout
 
-    def get_categories(self, *, parent_id: Optional[int] = None, q: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def get_categories(self, *, parent_id: Optional[int] = None, q: Optional[str] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Trendyol product categories, for browsing with search_products(category_ids=...).
 
@@ -63,13 +63,21 @@ class TrendyolClient:
             sub-categories are returned with their current product counts
           q (string): optional search text; with parent_id=0 it returns the categories
             that match this search instead
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/get_categories", {"parent_id": parent_id, "q": q, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/get_categories", {"parent_id": parent_id, "q": q, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def get_product(self, *, product_id: Optional[int] = None, merchant_id: Optional[int] = None, include_description: Optional[bool] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def get_product(self, *, product_id: Optional[int] = None, merchant_id: Optional[int] = None, include_description: Optional[bool] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Full details of one Trendyol product.
 
@@ -92,11 +100,13 @@ class TrendyolClient:
             default (buy-box) seller
           include_description (boolean): also return the seller's rich description as
             plain text plus its images
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/get_product", {"product_id": product_id, "merchant_id": merchant_id, "include_description": include_description, undefined: undefined})
+        return self._get("/get_product", {"product_id": product_id, "merchant_id": merchant_id, "include_description": include_description, "max_age": max_age})
 
-    def get_product_questions(self, *, product_id: Optional[int] = None, page: Optional[int] = None, page_size: Optional[int] = None, seller_id: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def get_product_questions(self, *, product_id: Optional[int] = None, page: Optional[int] = None, page_size: Optional[int] = None, seller_id: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Answered customer questions about a Trendyol product (questions buyers asked and the
         seller's answers).
@@ -111,13 +121,21 @@ class TrendyolClient:
           page (integer): 1-based page number
           page_size (integer): questions per page (1-50)
           seller_id (integer): only questions answered by this seller; 0 = all sellers
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/get_product_questions", {"product_id": product_id, "page": page, "page_size": page_size, "seller_id": seller_id, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/get_product_questions", {"product_id": product_id, "page": page, "page_size": page_size, "seller_id": seller_id, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def get_product_reviews(self, *, product_id: Optional[int] = None, page: Optional[int] = None, page_size: Optional[int] = None, sort: Optional[str] = None, rating: Optional[int] = None, with_media: Optional[bool] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def get_product_reviews(self, *, product_id: Optional[int] = None, page: Optional[int] = None, page_size: Optional[int] = None, sort: Optional[str] = None, rating: Optional[int] = None, with_media: Optional[bool] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Customer reviews of one Trendyol product, with the rating summary.
 
@@ -134,11 +152,13 @@ class TrendyolClient:
           sort (string): recommended (site default) | newest | oldest
           rating (integer): only reviews with this star rating (1-5); 0 = all
           with_media (boolean): only reviews that have photos/videos
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/get_product_reviews", {"product_id": product_id, "page": page, "page_size": page_size, "sort": sort, "rating": rating, "with_media": with_media, undefined: undefined})
+        return self._get("/get_product_reviews", {"product_id": product_id, "page": page, "page_size": page_size, "sort": sort, "rating": rating, "with_media": with_media, "max_age": max_age})
 
-    def get_search_filters(self, *, q: Optional[str] = None, category_ids: Optional[str] = None, brand_ids: Optional[str] = None, max_values: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def get_search_filters(self, *, q: Optional[str] = None, category_ids: Optional[str] = None, brand_ids: Optional[str] = None, max_values: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Filters available for a search or category listing, with ids and product counts, to
         feed search_products.
@@ -159,13 +179,21 @@ class TrendyolClient:
           brand_ids (string): optional comma-separated ids to narrow the context (same as
             search_products)
           max_values (integer): maximum values returned per filter group (0 = all)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/get_search_filters", {"q": q, "category_ids": category_ids, "brand_ids": brand_ids, "max_values": max_values, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/get_search_filters", {"q": q, "category_ids": category_ids, "brand_ids": brand_ids, "max_values": max_values, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def search_products(self, *, q: Optional[str] = None, page: Optional[int] = None, sort: Optional[str] = None, include_sponsored: Optional[bool] = None, brand_ids: Optional[str] = None, category_ids: Optional[str] = None, min_price: Optional[float] = None, max_price: Optional[float] = None, min_rating: Optional[float] = None, free_shipping: Optional[bool] = None, merchant_id: Optional[int] = None, gender_ids: Optional[str] = None, color_ids: Optional[str] = None, attributes: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def search_products(self, *, q: Optional[str] = None, page: Optional[int] = None, sort: Optional[str] = None, include_sponsored: Optional[bool] = None, brand_ids: Optional[str] = None, category_ids: Optional[str] = None, min_price: Optional[float] = None, max_price: Optional[float] = None, min_rating: Optional[float] = None, free_shipping: Optional[bool] = None, merchant_id: Optional[int] = None, gender_ids: Optional[str] = None, color_ids: Optional[str] = None, attributes: Optional[str] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Search or browse Trendyol products; 36 cards per page (fewer if sponsored ones are
         dropped).
@@ -203,11 +231,19 @@ class TrendyolClient:
           color_ids (string): comma-separated colour ids (e.g. 3 = white/Beyaz)
           attributes (string): "attributeId|valueId", e.g. "523|24664" (RAM = 4 GB);
             repeat values as "523|24664,24665"
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/search_products", {"q": q, "page": page, "sort": sort, "include_sponsored": include_sponsored, "brand_ids": brand_ids, "category_ids": category_ids, "min_price": min_price, "max_price": max_price, "min_rating": min_rating, "free_shipping": free_shipping, "merchant_id": merchant_id, "gender_ids": gender_ids, "color_ids": color_ids, "attributes": attributes, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/search_products", {"q": q, "page": page, "sort": sort, "include_sponsored": include_sponsored, "brand_ids": brand_ids, "category_ids": category_ids, "min_price": min_price, "max_price": max_price, "min_rating": min_rating, "free_shipping": free_shipping, "merchant_id": merchant_id, "gender_ids": gender_ids, "color_ids": color_ids, "attributes": attributes, "fields": fields, "cursor": cursor, "max_age": max_age})
 
     def _get(self, path: str, params: Dict[str, Any]) -> Dict[str, Any]:
         query = {}

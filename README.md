@@ -197,9 +197,9 @@ Parameters:
 
 - `parent_id` (integer, optional): 0 = the main departments; otherwise a category id, whose sub-categories are returned with their current product counts. Example: `0`.
 - `q` (string, optional): optional search text; with parent_id=0 it returns the categories that match this search instead.
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -241,7 +241,7 @@ Parameters:
 - `product_id` (integer, optional): the product (content) id, as returned in `id` by search_products / list_products, or the number after "-p-" in a trendyol.com product URL. Example: `1175412466`.
 - `merchant_id` (integer, optional): optional seller id to show that seller's offer; 0 = the default (buy-box) seller. Example: `0`.
 - `include_description` (boolean, optional): also return the seller's rich description as plain text plus its images. Example: `true`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -374,9 +374,9 @@ Parameters:
 - `page` (integer, optional): 1-based page number. Example: `1`.
 - `page_size` (integer, optional): questions per page (1-50). Example: `10`.
 - `seller_id` (integer, optional): only questions answered by this seller; 0 = all sellers. Example: `0`.
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -429,7 +429,7 @@ Parameters:
 - `sort` (string, optional): recommended (site default) | newest | oldest. Example: `recommended`.
 - `rating` (integer, optional): only reviews with this star rating (1-5); 0 = all. Example: `0`.
 - `with_media` (boolean, optional): only reviews that have photos/videos. Example: `false`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -493,9 +493,9 @@ Parameters:
 - `category_ids` (string, optional): optional comma-separated ids to narrow the context (same as search_products).
 - `brand_ids` (string, optional): optional comma-separated ids to narrow the context (same as search_products).
 - `max_values` (integer, optional): maximum values returned per filter group (0 = all). Example: `50`.
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -560,9 +560,9 @@ Parameters:
 - `gender_ids` (string, optional): comma-separated, 1 = women, 2 = men, 3 = kids.
 - `color_ids` (string, optional): comma-separated colour ids (e.g. 3 = white/Beyaz).
 - `attributes` (string, optional): "attributeId|valueId", e.g. "523|24664" (RAM = 4 GB); repeat values as "523|24664,24665".
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
