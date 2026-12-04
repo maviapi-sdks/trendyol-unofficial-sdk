@@ -219,8 +219,8 @@ Parameters:
     "has_more": null,
     "next_cursor": null
   },
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
@@ -351,8 +351,8 @@ Parameters:
   "description_images": [
     "https://cdn.dsmcdn.com/brandcenter/temp-content-images/145/1d250fe2-3582-4c41-a2ce-c86b5f63fed8.jpg"
   ],
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
@@ -404,8 +404,8 @@ Parameters:
     "has_more": null,
     "next_cursor": null
   },
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
@@ -470,8 +470,8 @@ Parameters:
       "trusted": true
     }
   ],
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
@@ -525,8 +525,8 @@ Parameters:
     "has_more": null,
     "next_cursor": null
   },
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
@@ -616,8 +616,8 @@ Parameters:
     "has_more": null,
     "next_cursor": null
   },
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
