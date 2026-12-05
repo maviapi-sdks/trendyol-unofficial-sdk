@@ -35,6 +35,10 @@ export class TrendyolClient {
    * for main departments).
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   getCategories(params = {}) {
     return this.request("/get_categories", params, []);
@@ -53,6 +57,10 @@ export class TrendyolClient {
    * be loaded).
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   getProduct(params = {}) {
     return this.request("/get_product", params, []);
@@ -66,6 +74,10 @@ export class TrendyolClient {
    * asked_at (ISO UTC), answer, seller, seller_id, answered_in}]}.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   getProductQuestions(params = {}) {
     return this.request("/get_product_questions", params, []);
@@ -79,6 +91,10 @@ export class TrendyolClient {
    * author, created_at (ISO UTC), likes, seller, media:[url], trusted}]}.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   getProductReviews(params = {}) {
     return this.request("/get_product_reviews", params, []);
@@ -96,6 +112,10 @@ export class TrendyolClient {
    * "variants" (sizes) are informational only: search_products has no argument for them.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   getSearchFilters(params = {}) {
     return this.request("/get_search_filters", params, []);
@@ -114,6 +134,10 @@ export class TrendyolClient {
    * is capped at 100000 by the site. Use a product's id with get_product.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   searchProducts(params = {}) {
     return this.request("/search_products", params, []);

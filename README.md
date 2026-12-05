@@ -191,6 +191,8 @@ Returns {parent_id, categories:[{id, name, product_count}]} (product_count is nu
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `get_categories` (Python, Ruby) · `getCategories` (JavaScript/TypeScript, PHP, Java) · `GetCategories` (Go) · `GetCategoriesAsync` (C#)
 
 Parameters:
@@ -199,7 +201,7 @@ Parameters:
 - `q` (string, optional): optional search text; with parent_id=0 it returns the categories that match this search instead.
 - `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
 - `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -234,6 +236,8 @@ Returns {id, name, url, brand, category, category_path, web_category_path, image
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `get_product` (Python, Ruby) · `getProduct` (JavaScript/TypeScript, PHP, Java) · `GetProduct` (Go) · `GetProductAsync` (C#)
 
 Parameters:
@@ -241,7 +245,7 @@ Parameters:
 - `product_id` (integer, optional): the product (content) id, as returned in `id` by search_products / list_products, or the number after "-p-" in a trendyol.com product URL. Example: `1175412466`.
 - `merchant_id` (integer, optional): optional seller id to show that seller's offer; 0 = the default (buy-box) seller. Example: `0`.
 - `include_description` (boolean, optional): also return the seller's rich description as plain text plus its images. Example: `true`.
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -366,6 +370,8 @@ Returns {product_id, page, total_pages, total, questions:[{id, question, asked_b
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `get_product_questions` (Python, Ruby) · `getProductQuestions` (JavaScript/TypeScript, PHP, Java) · `GetProductQuestions` (Go) · `GetProductQuestionsAsync` (C#)
 
 Parameters:
@@ -376,7 +382,7 @@ Parameters:
 - `seller_id` (integer, optional): only questions answered by this seller; 0 = all sellers. Example: `0`.
 - `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
 - `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -419,6 +425,8 @@ Returns {product_id, page, total_pages, average_rating, rating_count, review_cou
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `get_product_reviews` (Python, Ruby) · `getProductReviews` (JavaScript/TypeScript, PHP, Java) · `GetProductReviews` (Go) · `GetProductReviewsAsync` (C#)
 
 Parameters:
@@ -429,7 +437,7 @@ Parameters:
 - `sort` (string, optional): recommended (site default) | newest | oldest. Example: `recommended`.
 - `rating` (integer, optional): only reviews with this star rating (1-5); 0 = all. Example: `0`.
 - `with_media` (boolean, optional): only reviews that have photos/videos. Example: `false`.
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -485,6 +493,8 @@ Returns {total, filters:[{title, type, param, attribute_id, values:[{id, name, c
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `get_search_filters` (Python, Ruby) · `getSearchFilters` (JavaScript/TypeScript, PHP, Java) · `GetSearchFilters` (Go) · `GetSearchFiltersAsync` (C#)
 
 Parameters:
@@ -495,7 +505,7 @@ Parameters:
 - `max_values` (integer, optional): maximum values returned per filter group (0 = all). Example: `50`.
 - `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
 - `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -542,6 +552,8 @@ Returns {query, title, page, sort, total, total_text, has_next, next_cursor, app
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `search_products` (Python, Ruby) · `searchProducts` (JavaScript/TypeScript, PHP, Java) · `SearchProducts` (Go) · `SearchProductsAsync` (C#)
 
 Parameters:
@@ -562,7 +574,7 @@ Parameters:
 - `attributes` (string, optional): "attributeId|valueId", e.g. "523|24664" (RAM = 4 GB); repeat values as "523|24664,24665".
 - `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
 - `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>

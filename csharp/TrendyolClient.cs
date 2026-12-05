@@ -47,6 +47,10 @@ public class TrendyolClient
     //
     // Each successful request uses 5 credits.
     //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
+    //
     // Parameters:
     //   parent_id (integer): 0 = the main departments; otherwise a category id, whose
     //     sub-categories are returned with their current product counts
@@ -61,8 +65,9 @@ public class TrendyolClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> GetCategoriesAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/get_categories", parameters, cancellationToken);
 
@@ -79,6 +84,10 @@ public class TrendyolClient
     //
     // Each successful request uses 5 credits.
     //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
+    //
     // Parameters:
     //   product_id (integer): the product (content) id, as returned in `id` by
     //     search_products / list_products, or the number after "-p-" in a trendyol.com
@@ -88,8 +97,9 @@ public class TrendyolClient
     //   include_description (boolean): also return the seller's rich description as
     //     plain text plus its images
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> GetProductAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/get_product", parameters, cancellationToken);
 
@@ -100,6 +110,10 @@ public class TrendyolClient
     // asked_at (ISO UTC), answer, seller, seller_id, answered_in}]}.
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   product_id (integer): product id from search_products / get_product
@@ -115,8 +129,9 @@ public class TrendyolClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> GetProductQuestionsAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/get_product_questions", parameters, cancellationToken);
 
@@ -128,6 +143,10 @@ public class TrendyolClient
     //
     // Each successful request uses 5 credits.
     //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
+    //
     // Parameters:
     //   product_id (integer): product id from search_products / get_product
     //   page (integer): 1-based page number
@@ -136,8 +155,9 @@ public class TrendyolClient
     //   rating (integer): only reviews with this star rating (1-5); 0 = all
     //   with_media (boolean): only reviews that have photos/videos
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> GetProductReviewsAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/get_product_reviews", parameters, cancellationToken);
 
@@ -152,6 +172,10 @@ public class TrendyolClient
     // "variants" (sizes) are informational only: search_products has no argument for them.
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   q (string): search text ("" to browse by category_ids / brand_ids alone)
@@ -169,8 +193,9 @@ public class TrendyolClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> GetSearchFiltersAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/get_search_filters", parameters, cancellationToken);
 
@@ -186,6 +211,10 @@ public class TrendyolClient
     // is capped at 100000 by the site. Use a product's id with get_product.
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   q (string): search text (Turkish works best, e.g. "telefon", "elbise",
@@ -219,8 +248,9 @@ public class TrendyolClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> SearchProductsAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/search_products", parameters, cancellationToken);
 

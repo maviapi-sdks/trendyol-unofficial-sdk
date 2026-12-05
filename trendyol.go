@@ -72,6 +72,10 @@ func New(apiKey string) *Client {
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - parent_id (integer): 0 = the main departments; otherwise a category id, whose
@@ -87,8 +91,9 @@ func New(apiKey string) *Client {
 //     for other params is 400 invalid_cursor; a copy that is gone is 410
 //     cursor_expired (start again without cursor)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) GetCategories(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/get_categories", params)
 }
@@ -106,6 +111,10 @@ func (c *Client) GetCategories(ctx context.Context, params Params) (json.RawMess
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - product_id (integer): the product (content) id, as returned in `id` by
@@ -116,8 +125,9 @@ func (c *Client) GetCategories(ctx context.Context, params Params) (json.RawMess
 //   - include_description (boolean): also return the seller's rich description as
 //     plain text plus its images
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) GetProduct(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/get_product", params)
 }
@@ -129,6 +139,10 @@ func (c *Client) GetProduct(ctx context.Context, params Params) (json.RawMessage
 // asked_at (ISO UTC), answer, seller, seller_id, answered_in}]}.
 //
 // Each successful request uses 5 credits.
+//
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
 //
 // Parameters:
 //
@@ -145,8 +159,9 @@ func (c *Client) GetProduct(ctx context.Context, params Params) (json.RawMessage
 //     for other params is 400 invalid_cursor; a copy that is gone is 410
 //     cursor_expired (start again without cursor)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) GetProductQuestions(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/get_product_questions", params)
 }
@@ -159,6 +174,10 @@ func (c *Client) GetProductQuestions(ctx context.Context, params Params) (json.R
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - product_id (integer): product id from search_products / get_product
@@ -168,8 +187,9 @@ func (c *Client) GetProductQuestions(ctx context.Context, params Params) (json.R
 //   - rating (integer): only reviews with this star rating (1-5); 0 = all
 //   - with_media (boolean): only reviews that have photos/videos
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) GetProductReviews(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/get_product_reviews", params)
 }
@@ -185,6 +205,10 @@ func (c *Client) GetProductReviews(ctx context.Context, params Params) (json.Raw
 // "variants" (sizes) are informational only: search_products has no argument for them.
 //
 // Each successful request uses 5 credits.
+//
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
 //
 // Parameters:
 //
@@ -203,8 +227,9 @@ func (c *Client) GetProductReviews(ctx context.Context, params Params) (json.Raw
 //     for other params is 400 invalid_cursor; a copy that is gone is 410
 //     cursor_expired (start again without cursor)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) GetSearchFilters(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/get_search_filters", params)
 }
@@ -221,6 +246,10 @@ func (c *Client) GetSearchFilters(ctx context.Context, params Params) (json.RawM
 // is capped at 100000 by the site. Use a product's id with get_product.
 //
 // Each successful request uses 5 credits.
+//
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
 //
 // Parameters:
 //
@@ -255,8 +284,9 @@ func (c *Client) GetSearchFilters(ctx context.Context, params Params) (json.RawM
 //     for other params is 400 invalid_cursor; a copy that is gone is 410
 //     cursor_expired (start again without cursor)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) SearchProducts(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/search_products", params)
 }

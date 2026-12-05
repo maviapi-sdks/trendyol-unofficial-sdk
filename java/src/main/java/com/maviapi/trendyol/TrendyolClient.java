@@ -68,6 +68,10 @@ public class TrendyolClient {
      *
      * Each successful request uses 5 credits.
      *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
+     *
      * Parameters:
      *   parent_id (integer): 0 = the main departments; otherwise a category id, whose
      *     sub-categories are returned with their current product counts
@@ -82,8 +86,9 @@ public class TrendyolClient {
      *     for other params is 400 invalid_cursor; a copy that is gone is 410
      *     cursor_expired (start again without cursor)
      *   max_age (integer): Serve a stored answer only when it was read at most this many
-     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-     *     other value is 400 invalid_max_age
+     *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+     *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+     *     refresh=true. Any other value is 400 invalid_max_age
      */
     public String getCategories(Map<String, Object> params) {
         return get("/get_categories", params);
@@ -103,6 +108,10 @@ public class TrendyolClient {
      *
      * Each successful request uses 5 credits.
      *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
+     *
      * Parameters:
      *   product_id (integer): the product (content) id, as returned in `id` by
      *     search_products / list_products, or the number after "-p-" in a trendyol.com
@@ -112,8 +121,9 @@ public class TrendyolClient {
      *   include_description (boolean): also return the seller's rich description as
      *     plain text plus its images
      *   max_age (integer): Serve a stored answer only when it was read at most this many
-     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-     *     other value is 400 invalid_max_age
+     *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+     *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+     *     refresh=true. Any other value is 400 invalid_max_age
      */
     public String getProduct(Map<String, Object> params) {
         return get("/get_product", params);
@@ -127,6 +137,10 @@ public class TrendyolClient {
      * asked_at (ISO UTC), answer, seller, seller_id, answered_in}]}.
      *
      * Each successful request uses 5 credits.
+     *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
      *
      * Parameters:
      *   product_id (integer): product id from search_products / get_product
@@ -142,8 +156,9 @@ public class TrendyolClient {
      *     for other params is 400 invalid_cursor; a copy that is gone is 410
      *     cursor_expired (start again without cursor)
      *   max_age (integer): Serve a stored answer only when it was read at most this many
-     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-     *     other value is 400 invalid_max_age
+     *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+     *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+     *     refresh=true. Any other value is 400 invalid_max_age
      */
     public String getProductQuestions(Map<String, Object> params) {
         return get("/get_product_questions", params);
@@ -158,6 +173,10 @@ public class TrendyolClient {
      *
      * Each successful request uses 5 credits.
      *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
+     *
      * Parameters:
      *   product_id (integer): product id from search_products / get_product
      *   page (integer): 1-based page number
@@ -166,8 +185,9 @@ public class TrendyolClient {
      *   rating (integer): only reviews with this star rating (1-5); 0 = all
      *   with_media (boolean): only reviews that have photos/videos
      *   max_age (integer): Serve a stored answer only when it was read at most this many
-     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-     *     other value is 400 invalid_max_age
+     *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+     *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+     *     refresh=true. Any other value is 400 invalid_max_age
      */
     public String getProductReviews(Map<String, Object> params) {
         return get("/get_product_reviews", params);
@@ -186,6 +206,10 @@ public class TrendyolClient {
      *
      * Each successful request uses 5 credits.
      *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
+     *
      * Parameters:
      *   q (string): search text ("" to browse by category_ids / brand_ids alone)
      *   category_ids (string): optional comma-separated ids to narrow the context (same
@@ -202,8 +226,9 @@ public class TrendyolClient {
      *     for other params is 400 invalid_cursor; a copy that is gone is 410
      *     cursor_expired (start again without cursor)
      *   max_age (integer): Serve a stored answer only when it was read at most this many
-     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-     *     other value is 400 invalid_max_age
+     *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+     *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+     *     refresh=true. Any other value is 400 invalid_max_age
      */
     public String getSearchFilters(Map<String, Object> params) {
         return get("/get_search_filters", params);
@@ -222,6 +247,10 @@ public class TrendyolClient {
      * is capped at 100000 by the site. Use a product's id with get_product.
      *
      * Each successful request uses 5 credits.
+     *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
      *
      * Parameters:
      *   q (string): search text (Turkish works best, e.g. "telefon", "elbise",
@@ -255,8 +284,9 @@ public class TrendyolClient {
      *     for other params is 400 invalid_cursor; a copy that is gone is 410
      *     cursor_expired (start again without cursor)
      *   max_age (integer): Serve a stored answer only when it was read at most this many
-     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-     *     other value is 400 invalid_max_age
+     *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+     *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+     *     refresh=true. Any other value is 400 invalid_max_age
      */
     public String searchProducts(Map<String, Object> params) {
         return get("/search_products", params);

@@ -25,8 +25,9 @@
       "get": {
         "operationId": "getCategories",
         "summary": "Get Categories",
-        "description": "Trendyol product categories, for browsing with search_products(category_ids=...).\n\nReturns {parent_id, categories:[{id, name, product_count}]} (product_count is null for main departments).\n\nEach successful request uses 5 credits.",
+        "description": "Trendyol product categories, for browsing with search_products(category_ids=...).\n\nReturns {parent_id, categories:[{id, name, product_count}]} (product_count is null for main departments).\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "parent_id",
@@ -196,8 +197,9 @@
       "get": {
         "operationId": "getProduct",
         "summary": "Get Product",
-        "description": "Full details of one Trendyol product.\n\nReturns {id, name, url, brand, category, category_path, web_category_path, images, rating, rating_count, review_count, favorite_count, in_stock, price, selling_price, original_price, discount_percent, currency, seller:{id, name, official_name, city, score}, free_shipping, variants:[{item_number, value, in_stock, price, barcode}], slicing_attributes, attributes{name: value}, other_sellers:[{id, name, score, price, free_shipping}], promotions, product_group_id, product_code, description, description_images}. description is null when the product has none (or it could not be loaded).\n\nEach successful request uses 5 credits.",
+        "description": "Full details of one Trendyol product.\n\nReturns {id, name, url, brand, category, category_path, web_category_path, images, rating, rating_count, review_count, favorite_count, in_stock, price, selling_price, original_price, discount_percent, currency, seller:{id, name, official_name, city, score}, free_shipping, variants:[{item_number, value, in_stock, price, barcode}], slicing_attributes, attributes{name: value}, other_sellers:[{id, name, score, price, free_shipping}], promotions, product_group_id, product_code, description, description_images}. description is null when the product has none (or it could not be loaded).\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "product_id",
@@ -932,8 +934,9 @@
       "get": {
         "operationId": "getProductQuestions",
         "summary": "Get Product Questions",
-        "description": "Answered customer questions about a Trendyol product (questions buyers asked and the seller's answers).\n\nReturns {product_id, page, total_pages, total, questions:[{id, question, asked_by, asked_at (ISO UTC), answer, seller, seller_id, answered_in}]}.\n\nEach successful request uses 5 credits.",
+        "description": "Answered customer questions about a Trendyol product (questions buyers asked and the seller's answers).\n\nReturns {product_id, page, total_pages, total, questions:[{id, question, asked_by, asked_at (ISO UTC), answer, seller, seller_id, answered_in}]}.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "product_id",
@@ -1184,8 +1187,9 @@
       "get": {
         "operationId": "getProductReviews",
         "summary": "Get Product Reviews",
-        "description": "Customer reviews of one Trendyol product, with the rating summary.\n\nReturns {product_id, page, total_pages, average_rating, rating_count, review_count, rating_counts{star: n}, topics:[{name, count}], reviews:[{id, rating, comment, author, created_at (ISO UTC), likes, seller, media:[url], trusted}]}.\n\nEach successful request uses 5 credits.",
+        "description": "Customer reviews of one Trendyol product, with the rating summary.\n\nReturns {product_id, page, total_pages, average_rating, rating_count, review_count, rating_counts{star: n}, topics:[{name, count}], reviews:[{id, rating, comment, author, created_at (ISO UTC), likes, seller, media:[url], trusted}]}.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "product_id",
@@ -1527,8 +1531,9 @@
       "get": {
         "operationId": "getSearchFilters",
         "summary": "Get Search Filters",
-        "description": "Filters available for a search or category listing, with ids and product counts, to feed search_products.\n\nReturns {total, filters:[{title, type, param, attribute_id, values:[{id, name, count, selected}]}]}. `param` names the search_products argument to use: brand_ids, category_ids, gender_ids, color_ids, min_rating, price (use the \"min-max\" id with min_price/max_price), merchant_badge, tag, toggle, or attributes (pass \"attribute_id|value id\"). Groups with param \"toggle\", \"tag\", \"merchant_badge\" or \"variants\" (sizes) are informational only: search_products has no argument for them.\n\nEach successful request uses 5 credits.",
+        "description": "Filters available for a search or category listing, with ids and product counts, to feed search_products.\n\nReturns {total, filters:[{title, type, param, attribute_id, values:[{id, name, count, selected}]}]}. `param` names the search_products argument to use: brand_ids, category_ids, gender_ids, color_ids, min_rating, price (use the \"min-max\" id with min_price/max_price), merchant_badge, tag, toggle, or attributes (pass \"attribute_id|value id\"). Groups with param \"toggle\", \"tag\", \"merchant_badge\" or \"variants\" (sizes) are informational only: search_products has no argument for them.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "q",
@@ -1773,8 +1778,9 @@
       "get": {
         "operationId": "searchProducts",
         "summary": "Search Products",
-        "description": "Search or browse Trendyol products; 36 cards per page (fewer if sponsored ones are dropped).\n\nFilters (ids come from get_search_filters):\n\nReturns {query, title, page, sort, total, total_text, has_next, next_cursor, applied_filters, products:[{id, name, brand, official_seller, category, price, original_price, discount_percent, promotions, currency, rating, rating_count, image, images, url, merchant_id, group_id, free_shipping, attributes, sponsored}]}. total is capped at 100000 by the site. Use a product's id with get_product.\n\nEach successful request uses 5 credits.",
+        "description": "Search or browse Trendyol products; 36 cards per page (fewer if sponsored ones are dropped).\n\nFilters (ids come from get_search_filters):\n\nReturns {query, title, page, sort, total, total_text, has_next, next_cursor, applied_filters, products:[{id, name, brand, official_seller, category, price, original_price, discount_percent, promotions, currency, rating, rating_count, image, images, url, merchant_id, group_id, free_shipping, attributes, sponsored}]}. total is capped at 100000 by the site. Use a product's id with get_product.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "q",
@@ -2294,7 +2300,7 @@
         "name": "max_age",
         "in": "query",
         "required": false,
-        "description": "Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.",
+        "description": "Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.",
         "schema": {
           "type": "integer",
           "minimum": 0,

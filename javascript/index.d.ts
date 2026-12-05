@@ -43,8 +43,9 @@ export interface GetCategoriesParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -65,8 +66,9 @@ export interface GetProductParams {
   "include_description"?: boolean;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -104,8 +106,9 @@ export interface GetProductQuestionsParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -137,8 +140,9 @@ export interface GetProductReviewsParams {
   "with_media"?: boolean;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -176,8 +180,9 @@ export interface GetSearchFiltersParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -258,8 +263,9 @@ export interface SearchProductsParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -275,6 +281,10 @@ export declare class TrendyolClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   parent_id (integer): 0 = the main departments; otherwise a category id, whose
    *     sub-categories are returned with their current product counts
@@ -289,8 +299,9 @@ export declare class TrendyolClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   getCategories(params?: GetCategoriesParams): Promise<Record<string, any>>;
   /**
@@ -307,6 +318,10 @@ export declare class TrendyolClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   product_id (integer): the product (content) id, as returned in `id` by
    *     search_products / list_products, or the number after "-p-" in a trendyol.com
@@ -316,8 +331,9 @@ export declare class TrendyolClient {
    *   include_description (boolean): also return the seller's rich description as
    *     plain text plus its images
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   getProduct(params?: GetProductParams): Promise<Record<string, any>>;
   /**
@@ -328,6 +344,10 @@ export declare class TrendyolClient {
    * asked_at (ISO UTC), answer, seller, seller_id, answered_in}]}.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   product_id (integer): product id from search_products / get_product
@@ -343,8 +363,9 @@ export declare class TrendyolClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   getProductQuestions(params?: GetProductQuestionsParams): Promise<Record<string, any>>;
   /**
@@ -356,6 +377,10 @@ export declare class TrendyolClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   product_id (integer): product id from search_products / get_product
    *   page (integer): 1-based page number
@@ -364,8 +389,9 @@ export declare class TrendyolClient {
    *   rating (integer): only reviews with this star rating (1-5); 0 = all
    *   with_media (boolean): only reviews that have photos/videos
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   getProductReviews(params?: GetProductReviewsParams): Promise<Record<string, any>>;
   /**
@@ -380,6 +406,10 @@ export declare class TrendyolClient {
    * "variants" (sizes) are informational only: search_products has no argument for them.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   q (string): search text ("" to browse by category_ids / brand_ids alone)
@@ -397,8 +427,9 @@ export declare class TrendyolClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   getSearchFilters(params?: GetSearchFiltersParams): Promise<Record<string, any>>;
   /**
@@ -414,6 +445,10 @@ export declare class TrendyolClient {
    * is capped at 100000 by the site. Use a product's id with get_product.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   q (string): search text (Turkish works best, e.g. "telefon", "elbise",
@@ -447,8 +482,9 @@ export declare class TrendyolClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   searchProducts(params?: SearchProductsParams): Promise<Record<string, any>>;
 }
